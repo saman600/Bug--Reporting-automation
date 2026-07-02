@@ -1,10 +1,16 @@
 """SlackService - thin wrapper around slack_sdk WebClient.
 
-Mirrors the engineering patterns from the reference project:
-- Signature verification for HTTP events.
-- Async-safe wrappers around blocking SDK calls.
-- Graceful 'mock mode' when token is missing — every method still resolves
-  with a believable payload so the rest of the system never breaks.
+Design goals:
+- **Correct SSL trust**: slack_sdk uses stdlib urllib, which falls back to the
+  OS trust store. On macOS python.org installs that store is often empty
+  (`Install Certificates.command` was never run). We inject an SSLContext
+  backed by certifi's bundle so behaviour matches `requests` / `httpx`.
+  SSL verification is fully enforced (CERT_REQUIRED, check_hostname=True).
+- **Non-blocking optional lookups**: user & channel enrichments are
+  best-effort. Any failure (SSL, network, rate limit, Slack outage) MUST
+  return None and never abort the resolver pipeline.
+- **Async-safe** wrappers around the SDK's blocking calls.
+- Graceful 'mock mode' when the bot token is missing.
 """
 from __future__ import annotations
 
@@ -26,15 +32,10 @@ logger = logging.getLogger(__name__)
 
 
 def _build_ssl_context() -> ssl.SSLContext:
-    """Return an SSLContext backed by certifi's CA bundle.
+    """SSLContext backed by certifi's Mozilla-curated CA bundle.
 
-    slack_sdk's WebClient uses Python's stdlib http.client, which — unlike
-    `requests` / `httpx` — falls back to the OS trust store. On many
-    developer machines (notably python.org macOS installs where
-    `Install Certificates.command` was never run) that trust store is
-    empty, causing CERTIFICATE_VERIFY_FAILED even though `requests` works
-    fine from the same interpreter. Passing an explicit certifi-backed
-    context makes the SDK behave like requests/httpx.
+    Enforces full verification: check_hostname=True, verify_mode=CERT_REQUIRED
+    (both are the defaults of `ssl.create_default_context`).
     """
     return ssl.create_default_context(cafile=certifi.where())
 
@@ -48,12 +49,18 @@ class SlackService:
         self.bug_channel_id = s.slack_bug_channel_id
 
         if self.bot_token:
-            self.client = WebClient(token=self.bot_token, ssl=_build_ssl_context())
+            self._ssl_ctx = _build_ssl_context()
+            self.client = WebClient(token=self.bot_token, ssl=self._ssl_ctx)
             self.is_configured = True
             logger.info(
                 f"[SLACK] configured with bot token (SSL via certifi {certifi.where()})"
             )
+            # Startup SSL self-test: runs the exact same code path used by
+            # users_info / chat_postMessage, so failure is caught before
+            # the first Slack event is processed. Non-fatal — we only log.
+            self._selftest()
         else:
+            self._ssl_ctx = None
             self.client = None
             self.is_configured = False
             logger.warning("[SLACK] bot token missing — running in MOCK mode")
@@ -61,7 +68,6 @@ class SlackService:
     # ---------- signature verification ----------
     def verify_signature(self, timestamp: str, body: str, signature: str) -> bool:
         if not self.signing_secret:
-            # If no signing secret configured, we cannot verify — accept in demo.
             logger.warning("[SLACK] no signing secret — skipping verify (demo)")
             return True
         try:
@@ -104,7 +110,10 @@ class SlackService:
             )
             return resp.data if hasattr(resp, "data") else dict(resp)
         except SlackApiError as e:
-            logger.error(f"[SLACK] post failed: {e}", exc_info=True)
+            logger.error(f"[SLACK] post failed (Slack API): {e}")
+            return None
+        except Exception as e:  # noqa: BLE001 — never let Slack take down the pipeline
+            logger.error(f"[SLACK] post failed (transport/SSL): {e!r}", exc_info=True)
             return None
 
     async def update_message(
@@ -127,11 +136,17 @@ class SlackService:
             )
             return True
         except SlackApiError as e:
-            logger.error(f"[SLACK] update failed: {e}", exc_info=True)
+            logger.error(f"[SLACK] update failed (Slack API): {e}")
+            return False
+        except Exception as e:  # noqa: BLE001
+            logger.error(f"[SLACK] update failed (transport/SSL): {e!r}", exc_info=True)
             return False
 
-    # ---------- lookups ----------
+    # ---------- lookups (OPTIONAL — must never break the pipeline) ----------
     async def get_user_info(self, user_id: str) -> Optional[dict]:
+        """Best-effort user lookup. Returns None on ANY failure so the
+        detector → resolver → MCP → Slack-reply chain keeps running.
+        """
         if not self.is_configured:
             return {"id": user_id, "name": "mock_user", "real_name": "Ops User"}
         try:
@@ -144,10 +159,17 @@ class SlackService:
                 "email": u.get("profile", {}).get("email", ""),
             }
         except SlackApiError as e:
-            logger.error(f"[SLACK] users_info failed: {e}", exc_info=True)
+            logger.warning(f"[SLACK] users_info soft-fail (Slack API) user={user_id}: {e}")
+            return None
+        except Exception as e:  # noqa: BLE001 — SSL / network / anything else
+            logger.warning(
+                f"[SLACK] users_info soft-fail (transport) user={user_id}: {e!r} "
+                f"— pipeline will continue without user profile"
+            )
             return None
 
     async def get_channel_info(self, channel_id: str) -> Optional[dict]:
+        """Best-effort channel lookup. Returns None on ANY failure."""
         if not self.is_configured:
             return {"id": channel_id, "name": self.bug_channel}
         try:
@@ -155,8 +177,37 @@ class SlackService:
             c = resp["channel"]
             return {"id": c["id"], "name": c["name"]}
         except SlackApiError as e:
-            logger.error(f"[SLACK] conversations_info failed: {e}", exc_info=True)
+            logger.warning(f"[SLACK] channel_info soft-fail (Slack API) channel={channel_id}: {e}")
             return None
+        except Exception as e:  # noqa: BLE001
+            logger.warning(
+                f"[SLACK] channel_info soft-fail (transport) channel={channel_id}: {e!r} "
+                f"— pipeline will continue without channel name"
+            )
+            return None
+
+    # ---------- startup self-test ----------
+    def _selftest(self) -> None:
+        """Run auth.test synchronously at boot to surface SSL/token problems
+        before the first Slack event arrives. Never raises."""
+        try:
+            resp = self.client.auth_test()
+            if resp.get("ok"):
+                logger.info(
+                    f"[SLACK] SSL + auth OK — bot={resp.get('user')} team={resp.get('team')}"
+                )
+            else:
+                logger.warning(f"[SLACK] auth_test returned not-ok: {resp.data}")
+        except ssl.SSLError as e:
+            logger.error(
+                f"[SLACK] SSL self-test FAILED: {e!r}. "
+                "Certifi context is in place but the bundle appears invalid — "
+                "run `pip install -U certifi` in the active venv."
+            )
+        except SlackApiError as e:
+            logger.error(f"[SLACK] auth_test rejected by Slack: {e}")
+        except Exception as e:  # noqa: BLE001
+            logger.error(f"[SLACK] auth_test transport failure: {e!r}")
 
 
 slack_service = SlackService()
