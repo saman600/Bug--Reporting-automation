@@ -57,6 +57,20 @@ class MetabaseService:
             logger.info(f"[METABASE] wired via MCP server={self._client.server_url}")
 
     # ------------------------------------------------------------------
+    # Back-compat surface for the admin dashboard
+    # ------------------------------------------------------------------
+    @property
+    def is_configured(self) -> bool:
+        """True when the MCP client is wired (i.e. `MCP_SERVER_URL` is set).
+
+        The admin dashboard uses this flag to render the Metabase connection
+        status. It intentionally does not perform a live probe — that would
+        make the /system-status endpoint slow. Use `await self.list_tools()`
+        for an active health check when needed.
+        """
+        return self._client is not None
+
+    # ------------------------------------------------------------------
     # Trip lookup (used by DeliveredButOFDResolver — DO NOT change signature)
     # ------------------------------------------------------------------
     async def get_trip_details(self, awb: str) -> dict[str, Any]:
