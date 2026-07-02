@@ -12,6 +12,10 @@ Layers:
 """
 from __future__ import annotations
 
+# MUST be first — points OpenSSL at certifi's bundle so pymongo/slack_sdk
+# and every other stdlib-SSL consumer get a valid trust store on macOS.
+import _ssl_bootstrap  # noqa: F401
+
 import logging
 from contextlib import asynccontextmanager
 
@@ -30,6 +34,7 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(name)s — %(message)s",
 )
 logger = logging.getLogger("opsflow")
+logger.info(f"[SSL] trust bundle = {_ssl_bootstrap.CA_BUNDLE_PATH}")
 
 
 @asynccontextmanager
