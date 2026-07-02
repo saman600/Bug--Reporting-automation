@@ -16,6 +16,7 @@ from services.resolution_service import resolution_service
 
 from .base import IssueResolver, ProgressCb
 from .delivered_ofd_resolver import DeliveredButOFDResolver
+from .delivered_to_undelivered_resolver import DeliveredToUndeliveredResolver
 from .rto_unfreeze_resolver import RTOUnfreezeResolver
 
 logger = logging.getLogger(__name__)
@@ -26,6 +27,7 @@ class ResolverEngine:
         self._registry: dict[str, IssueResolver] = {}
         self._register(DeliveredButOFDResolver())
         self._register(RTOUnfreezeResolver())
+        self._register(DeliveredToUndeliveredResolver())
 
     # ---------- registration ----------
     def _register(self, resolver: IssueResolver) -> None:

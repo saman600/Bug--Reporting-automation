@@ -59,6 +59,12 @@ class Settings(BaseSettings):
     rto_unfreeze_api_url: str = os.environ.get("RTO_UNFREEZE_API_URL", "")
     rto_unfreeze_api_key: str = os.environ.get("RTO_UNFREEZE_API_KEY", "")
 
+    # === Delivered → Undelivered SOP APIs ===
+    revoke_delivered_api_url: str = os.environ.get("REVOKE_DELIVERED_API_URL", "")
+    revoke_delivered_api_key: str = os.environ.get("REVOKE_DELIVERED_API_KEY", "")
+    undelivered_trip_api_url: str = os.environ.get("UNDELIVERED_TRIP_API_URL", "")
+    undelivered_trip_api_key: str = os.environ.get("UNDELIVERED_TRIP_API_KEY", "")
+
     # === Demo Mode ===
     demo_mode: bool = _as_bool(os.environ.get("DEMO_MODE", "true"))
 

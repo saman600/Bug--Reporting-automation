@@ -86,6 +86,22 @@ ISSUE_PATTERNS: dict[str, dict] = {
             (re.compile(r"\brto\b.{0,40}?\bunfreeze\b", re.I | re.S), 0.75),
         ],
     },
+    "delivered_to_undelivered": {
+        "label": "Delivered → Undelivered",
+        "patterns": [
+            (re.compile(r"\bdelivered\s+to\s+undelivered\b", re.I), 1.0),
+            (re.compile(r"\bdelivered\s+undelivered\b", re.I), 1.0),
+            (re.compile(r"\bwrongly\s+delivered\b", re.I), 1.0),
+            (re.compile(r"\bshipment\s+delivered\s+by\s+mistake\b", re.I), 1.0),
+            (re.compile(r"\bdelivered\s+by\s+mistake\b", re.I), 0.95),
+            (re.compile(r"\bundo\s+delivered\b", re.I), 0.95),
+            (re.compile(r"\brevoke\s+delivered\b", re.I), 0.95),
+            (re.compile(r"\bmark\s+undelivered\b", re.I), 0.95),
+            (re.compile(r"\bmark\s+as\s+undelivered\b", re.I), 0.95),
+            (re.compile(r"\bmove\s+delivered\s+to\s+undelivered\b", re.I), 0.95),
+            (re.compile(r"\bdelivered\b.{0,30}?\bundelivered\b", re.I | re.S), 0.8),
+        ],
+    },
 }
 
 

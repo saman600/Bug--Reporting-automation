@@ -46,7 +46,8 @@ def _make_resolution(source: str = "slack") -> Resolution:
 def test_rto_resolver_registered():
     assert resolver_engine.supports("rto_unfreeze")
     types = {s["issue_type"] for s in resolver_engine.list_supported()}
-    assert types == {"delivered_but_stuck_in_ofd", "rto_unfreeze"}
+    # RTO + OFD must both be in the registry; other SOPs may also be present.
+    assert {"delivered_but_stuck_in_ofd", "rto_unfreeze"}.issubset(types)
 
 
 # --------------------------------------------------------------------------

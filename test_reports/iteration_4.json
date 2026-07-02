@@ -1,0 +1,33 @@
+{
+  "summary": "Full backend + frontend regression on the new 3rd SOP (delivered_to_undelivered). All 27 monkey-patched pytest cases pass (test_delivered_to_undelivered.py 15 + test_rto_unfreeze.py 12). Wrote 13 additional HTTP-level tests hitting the public REACT_APP_BACKEND_URL — all pass. Frontend dashboard renders all three SOPs with their data-testids, 7 integration cards including the two new services, no console errors, design unchanged.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_delivered_to_undelivered.py",
+    "/app/backend/tests/test_rto_unfreeze.py",
+    "/app/backend/tests/test_d2u_http.py",
+    "/app/test_reports/pytest/d2u_rto.xml",
+    "/app/test_reports/pytest/test_d2u_http.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Registry integrity verified — resolver_engine.list_supported() returns exactly the 3 expected SOPs; RTO's `.issubset` assertion (fix from previous iteration) is honoured.",
+    "Cash-received short-circuit is watertight: Delete Tracking and Undelivered Trip services are never called (asserted with counters), downstream steps stored as `skipped` not phantom-success, report contains the SOP-frozen sentence 'Cash has already been received. Shipment cannot be marked Undelivered according to SOP.' and never claims the downstream APIs ran.",
+    "Comma-strip works for both single (12,345 -> 12345) and multi-comma (1,234,567 -> 1234567) trip IDs.",
+    "OFD-specific report vocabulary (`Update Payload Composed`, `Shipment Tracking Updated`) does not leak into either RTO or D2U reports; RTO's PREPAID short-circuit still fires and posts to the same Slack thread.",
+    "system-status returns 7 services (slack, metabase, delete_tracking, update_tracking, rto_unfreeze, revoke_delivered, undelivered_trip) all in `demo` status — pure additive change, existing cards untouched.",
+    "Detector: all 8 D2U phrases match with awb=BZN123456789 and confidence >= 0.8 both at the unit level (detect()) and via the HTTP /api/demo/detect endpoint. OFD + RTO detection regressions pass.",
+    "URL-verification handshake POST /api/slack/events {type: url_verification, challenge: x} still returns {challenge: x} unchanged.",
+    "Dashboard renders sop-active-delivered_but_stuck_in_ofd, sop-active-rto_unfreeze, sop-active-delivered_to_undelivered; no console errors."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_d2u_http.py (created)"
+  ],
+  "success_rate": {"backend": "100% (40/40: 27 monkey-patched + 13 HTTP)", "frontend": "100% (all 3 SOP cards + 7 system-status cards visible, no errors)"},
+  "test_credentials": "admin@opsflow.io / opsflow123 (from /app/memory/test_credentials.md — verified working)",
+  "seed_data_creation": "None — admin user is auto-seeded on startup from backend/.env",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "The full behaviour matrix for delivered_to_undelivered is now covered by test_delivered_to_undelivered.py (monkey-patched branches) + test_d2u_http.py (HTTP surface). /api/demo/simulate for D2U will still fail at Fetch Trip Details in this sandbox because Metabase MCP is unconfigured — that is expected and NOT a bug (matches PRD 'service NEVER returns mock/demo data'). Full happy-path is proven via monkey-patched unit tests only. For future regressions, always run: `cd /app/backend && python -m pytest tests/ -v` (40+ tests, all green).",
+  "rca of the issue": "N/A — no bugs found. The implementation matches the SOP spec exactly: 10-step resolver, cash_received substring detection recurses into nested response dicts (case-insensitive), comma-strip via str.replace(',', ''), SOP-frozen reason 'Customer refused to accept', SOP-frozen halt sentence at the Revoke step, OFD and RTO resolvers untouched."
+}

@@ -56,9 +56,23 @@ RTO_UNFREEZE_API_KEY=<optional bearer token>
 - Dashboard renders both SOPs under **Supported SOPs** — existing design preserved.
 
 ## Backlog
-- P0 — Wire `RTO_UNFREEZE_API_URL` + auth headers to the real internal endpoint (user asked to share the URL later).
+- P0 — Wire real endpoints for `RTO_UNFREEZE_API_URL`, `REVOKE_DELIVERED_API_URL`, `UNDELIVERED_TRIP_API_URL` (base URL only — the resolver appends `/V1/trip_undelivered`).
 - P1 — Add trip-schema-aware `METABASE_TRIP_SQL` for the org's real Metabase (currently the default SELECT `awb, trip_status, user_id, trip_id, payment_type FROM trips` is a schema-agnostic template).
-- P2 — Optionally add a friendlier admin panel view of the PREPAID-notice audit trail.
+- P2 — Optionally add a friendlier admin panel view of the PREPAID-notice / Cash-received audit trails.
+
+## Session 3 additions (Delivered → Undelivered SOP)
+- **NEW** `backend/resolvers/delivered_to_undelivered_resolver.py` — 10-step SOP (Extract AWB → Verify Shipment → Fetch Trip Details → Validate Trip Status (COMPLETED) → Fetch User ID → Fetch Trip ID (comma-strip) → Revoke Delivered API → Delete Tracking API → Undelivered Trip API → Report).
+- **NEW** `backend/services/revoke_delivered_service.py` — POST `{type:"RevokeDelivered", awb}`. Recurses into the response body to detect the SOP sentinel `Cash received for` (case-insensitive) and surfaces `cash_received=True` for a clean short-circuit.
+- **NEW** `backend/services/undelivered_trip_service.py` — POST `{UNDELIVERED_TRIP_API_URL}/V1/trip_undelivered` with `{tripId, reason:"Customer refused to accept"}` (reason is SOP-frozen).
+- **NEW** `backend/tests/test_delivered_to_undelivered.py` — 15 tests: registry, happy path (comma-strip 12,345 → 12345, all three APIs called, report vocabulary), Cash-received short-circuit (Delete + Undelivered NEVER called, downstream steps `skipped`, report never claims they ran), deep/case-insensitive sentinel detection, trip status != COMPLETED, multi-comma cleanup (1,234,567 → 1234567), 8 detector positives, OFD regression, RTO regression, missing trip_id.
+- **MODIFIED** `backend/services/delete_tracking_service.py` — ADDED `delete_by_awb(awb, shipment_status="Delivered")`. The existing `delete_duplicate_delivered(awb, user_id)` used by OFD is unchanged.
+- **MODIFIED** `backend/resolvers/engine.py` — one line: registers `DeliveredToUndeliveredResolver`. OFD + RTO registrations untouched.
+- **MODIFIED** `backend/detectors/issue_detector.py` — appended `delivered_to_undelivered` pattern block. Existing OFD + RTO pattern blocks untouched.
+- **MODIFIED** `backend/config.py` — new env keys `REVOKE_DELIVERED_API_URL/KEY`, `UNDELIVERED_TRIP_API_URL/KEY`. Existing keys untouched.
+- **MODIFIED** `backend/models/resolution.py` — added `revoke_delivered_payload`, `undelivered_trip_payload` audit fields.
+- **MODIFIED** `backend/routes/admin_routes.py` — appended two `system-status` cards (`revoke_delivered`, `undelivered_trip`). Existing entries untouched.
+- **MODIFIED** `frontend/src/components/SlackMockPanel.jsx` — swapped one placeholder suggestion for `"Wrongly delivered — please mark undelivered. AWB: BZN67512983"`. No design change.
+
 
 ## Test credentials
 See `/app/memory/test_credentials.md`.

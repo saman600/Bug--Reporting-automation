@@ -16,7 +16,9 @@ from config import get_settings
 from resolvers.engine import resolver_engine
 from services.metabase_service import metabase_service
 from services.delete_tracking_service import delete_tracking_service
+from services.revoke_delivered_service import revoke_delivered_service
 from services.rto_unfreeze_service import rto_unfreeze_service
+from services.undelivered_trip_service import undelivered_trip_service
 from services.update_tracking_service import update_tracking_service
 from services.resolution_service import resolution_service
 from services.slack_service import slack_service
@@ -107,6 +109,26 @@ async def system_status(user: dict = Depends(require_admin)):
                 "detail": (
                     "API endpoint configured"
                     if rto_unfreeze_service.is_configured
+                    else "Returning mocked success"
+                ),
+            },
+            {
+                "key": "revoke_delivered",
+                "label": "Revoke Delivered API",
+                "status": "connected" if revoke_delivered_service.is_configured else "demo",
+                "detail": (
+                    "API endpoint configured"
+                    if revoke_delivered_service.is_configured
+                    else "Returning mocked success"
+                ),
+            },
+            {
+                "key": "undelivered_trip",
+                "label": "Undelivered Trip API",
+                "status": "connected" if undelivered_trip_service.is_configured else "demo",
+                "detail": (
+                    "API endpoint configured"
+                    if undelivered_trip_service.is_configured
                     else "Returning mocked success"
                 ),
             },
