@@ -1,13 +1,10 @@
 import axios from "axios";
 
-// Resolve the backend URL with the same precedence the build uses:
-//   1. import.meta.env.VITE_BACKEND_URL   (idiomatic Vite name)
-//   2. process.env.REACT_APP_BACKEND_URL  (legacy CRA name, kept by define())
-//   3. http://127.0.0.1:8000              (sensible local dev default)
-const BACKEND_URL =
-  import.meta.env.VITE_BACKEND_URL ||
-  process.env.REACT_APP_BACKEND_URL ||
-  "http://127.0.0.1:8000";
+// Resolve the backend URL from CRA's process.env with a local dev fallback.
+// CRA/webpack's DefinePlugin replaces `process.env.REACT_APP_BACKEND_URL` at
+// build time — keep the reference exactly like this, not behind a guard,
+// otherwise the substitution can be skipped.
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "http://127.0.0.1:8000";
 
 export const API = `${BACKEND_URL}/api`;
 

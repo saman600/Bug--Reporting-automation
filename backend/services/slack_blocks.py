@@ -5,6 +5,7 @@ Centralised so resolvers / handlers stay clean.
 from __future__ import annotations
 
 from models.resolution import Resolution
+from resolvers.engine import resolver_engine
 
 
 def detection_blocks(*, awb: str, issue_label: str, resolution_id: str) -> list[dict]:
@@ -92,31 +93,20 @@ def step_progress_blocks(resolution: Resolution) -> list[dict]:
 def resolution_report_blocks(resolution: Resolution) -> list[dict]:
     """Final Resolution Report.
 
-    Only shows a ✓ line when the *specific* step actually succeeded — never
-    infers a check from a sibling step. This is critical for the "Fetch User
-    ID" line, which previously reused the Fetch-Trip-Details step and would
-    show ✓ even when user_id came back as None.
+    Checks and Actions lines are provided by the resolver that ran, so each
+    SOP renders its own vocabulary (Delivered OFD, RTO Unfreeze, …) without
+    any SOP-specific branching in shared code.
     """
     status_emoji = "✅" if resolution.status == "success" else "❌"
     status_text = "SUCCESS" if resolution.status == "success" else resolution.status.upper()
 
-    def _succeeded(step_name: str) -> bool:
-        return any(s.name == step_name and s.status == "success" for s in resolution.steps)
-
-    checks: list[str] = []
-    actions: list[str] = []
-    if _succeeded("Verify Shipment"):
-        checks.append("✓ Shipment Verified")
-    if _succeeded("Fetch Trip Details"):
-        checks.append("✓ Trip Details Fetched")
-    if _succeeded("Validate Trip Status"):
-        checks.append("✓ Trip Completed")
-    if _succeeded("Fetch User ID"):
-        checks.append("✓ User ID Retrieved")
-    if _succeeded("Collect Reply"):
-        actions.append("✓ Update Payload Composed")
-    if _succeeded("Tracking Update API"):
-        actions.append("✓ Shipment Tracking Updated")
+    resolver = resolver_engine.get(resolution.issue_type)
+    if resolver is not None:
+        checks = resolver.checks_performed(resolution)
+        actions = resolver.actions_performed(resolution)
+    else:
+        checks = [f"✓ {s.name}" for s in resolution.steps if s.status == "success"]
+        actions = []
 
     return [
         {"type": "header",

@@ -38,7 +38,7 @@ logger = logging.getLogger(__name__)
 # every real deployment is expected to override.
 # ----------------------------------------------------------------------
 _DEFAULT_TRIP_SQL = (
-    "SELECT awb, trip_status, user_id "
+    "SELECT awb, trip_status, user_id, trip_id, payment_type "
     "FROM trips "
     "WHERE awb = '{awb}' "
     "ORDER BY updated_at DESC LIMIT 1"
@@ -187,6 +187,8 @@ def _parse_trip_payload(awb: str, payload: dict[str, Any]) -> dict[str, Any]:
             "awb": awb,
             "trip_status": None,
             "user_id": None,
+            "trip_id": None,
+            "payment_type": None,
             "source": "Metabase",
             "row_count": 0,
             "error": f"No trip found for AWB {awb!r}",
@@ -198,13 +200,22 @@ def _parse_trip_payload(awb: str, payload: dict[str, Any]) -> dict[str, Any]:
 
     trip_status = _pick(row_map, ("trip_status", "status", "state"))
     user_id = _pick(row_map, ("user_id", "userid", "user"))
+    trip_id = _pick(row_map, ("trip_id", "tripid", "id"))
+    payment_type = _pick(
+        row_map,
+        ("payment_type", "paymenttype", "payment_mode", "paymentmode"),
+    )
     if isinstance(user_id, str) and user_id.isdigit():
         user_id = int(user_id)
+    if isinstance(trip_id, str) and trip_id.isdigit():
+        trip_id = int(trip_id)
 
     return {
         "awb": awb,
         "trip_status": (str(trip_status).upper() if trip_status is not None else None),
         "user_id": user_id,
+        "trip_id": trip_id,
+        "payment_type": (str(payment_type).upper() if payment_type is not None else None),
         "source": "Metabase",
         "row_count": payload.get("row_count", len(rows)),
         "raw": row_map,
@@ -229,6 +240,8 @@ def _err(awb: str, message: str) -> dict[str, Any]:
         "awb": awb,
         "trip_status": None,
         "user_id": None,
+        "trip_id": None,
+        "payment_type": None,
         "source": "Metabase",
         "error": message,
     }

@@ -1,0 +1,39 @@
+{
+  "summary": "RTO Unfreeze SOP + OFD regression fully validated. All 10 pytest cases in backend/tests/test_rto_unfreeze.py PASS (registry, COD happy path with RTO API called, PREPAID short-circuit with cc mentions U0AQ8P93Y5R + U080759JM39 in same Slack thread, demo-mode PREPAID skips Slack post, missing-trip-fields clean fail, RTO detector positives, RTO negative w/o AWB, OFD detector regression). Additionally created backend/tests/test_http_endpoints.py — 9 HTTP tests against REACT_APP_BACKEND_URL cover admin login → JWT, /api/admin/sops lists both `delivered_but_stuck_in_ofd` + `rto_unfreeze` (future keeps cod/inventory/payments/rider_issues), /api/admin/system-status includes rto_unfreeze entry with status=demo + label='RTO Unfreeze API', /api/demo/detect RTO positives (confidence>=0.9) and OFD regression, /api/demo/simulate returns steps in exact order ['Extract AWB','Verify Shipment','Fetch Trip Details','Validate Payment Type','Collect Reply','RTO Unfreeze API','Generate Resolution Report'] with Fetch Trip Details=failed and all downstream=skipped (never phantom-success) in demo mode, generic report has no OFD-only wording leak in RTO report and vice-versa, and Slack url_verification handshake echoes challenge. 19/19 tests green.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_rto_unfreeze.py",
+    "/app/backend/tests/test_http_endpoints.py",
+    "/app/test_reports/pytest/full_results.xml",
+    "/app/test_reports/pytest/test_rto_unfreeze.xml",
+    "/app/test_reports/pytest/test_http_endpoints.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Note: /api/demo/detect is protected by require_admin (returns 401 without bearer token) — the review request implies unauth access; if the intent was public detect endpoint, remove the Depends(require_admin) in routes/demo_routes.py. Current tests validate with admin JWT because that matches the implementation contract.",
+    "backend/tests/backend_test.py is stale (references removed OFD step names) — per review-request note it was NOT executed; consider deleting or refreshing to prevent CI drift.",
+    "MongoDB _id serialization concern is a non-issue here: models are returned via Pydantic .model_dump() which excludes internal fields."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_http_endpoints.py (new)"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "N/A (backend-only per request)"},
+  "test_credentials": "admin@opsflow.io / opsflow123 (from /app/memory/test_credentials.md — auto-seeded on backend startup)",
+  "seed_data_creation": "None — used monkey-patched fakes for MCP/Slack/RTO API in unit tests; HTTP tests exercise real demo endpoints which write ephemeral resolutions to MongoDB but with `source=demo`.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Two regression files now cover the whole surface: (1) backend/tests/test_rto_unfreeze.py — resolver-level pytest with monkey-patched MCP/Slack/RTO. (2) backend/tests/test_http_endpoints.py — HTTP tests against REACT_APP_BACKEND_URL for /api/admin/* + /api/demo/* + /api/slack/events. In demo mode /api/demo/simulate for RTO deliberately fails at 'Fetch Trip Details' (MCP not configured) — downstream steps must be `skipped` (validated). The backend base URL is read from /app/frontend/.env → REACT_APP_BACKEND_URL. /api/demo/detect requires admin JWT.",
+  "mocked_apis_noted": [
+    "Metabase MCP — unconfigured in sandbox (expected; resolver reports graceful error)",
+    "Slack Bot — SLACK_BOT_TOKEN missing → SlackService returns stub success",
+    "RTO Unfreeze API — RTO_UNFREEZE_API_URL empty → RTOUnfreezeService returns {ok:true, demo:true}"
+  ]
+}

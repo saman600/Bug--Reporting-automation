@@ -45,6 +45,39 @@ class DeliveredButOFDResolver(IssueResolver):
         "Generate Resolution Report",
     )
 
+    # ------------------------------------------------------------------
+    # Report content — moved here so every resolver owns its own
+    # Checks/Actions vocabulary. `resolvers.engine.build_resolution_report`
+    # and `services.slack_blocks.resolution_report_blocks` both delegate
+    # to these methods, keeping the report SOP-specific without any
+    # `if issue_type == "..."` branching in shared code.
+    # ------------------------------------------------------------------
+    def checks_performed(self, resolution):
+        def _ok(name: str) -> bool:
+            return any(s.name == name and s.status == "success" for s in resolution.steps)
+
+        out: list[str] = []
+        if _ok("Verify Shipment"):
+            out.append("✓ Shipment Verified")
+        if _ok("Fetch Trip Details"):
+            out.append("✓ Trip Details Fetched")
+        if _ok("Validate Trip Status"):
+            out.append("✓ Trip Completed")
+        if _ok("Fetch User ID"):
+            out.append("✓ User ID Retrieved")
+        return out
+
+    def actions_performed(self, resolution):
+        def _ok(name: str) -> bool:
+            return any(s.name == name and s.status == "success" for s in resolution.steps)
+
+        out: list[str] = []
+        if _ok("Collect Reply"):
+            out.append("✓ Update Payload Composed")
+        if _ok("Tracking Update API"):
+            out.append("✓ Shipment Tracking Updated")
+        return out
+
     async def resolve(
         self,
         resolution: Resolution,

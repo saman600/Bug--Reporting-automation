@@ -37,6 +37,27 @@ class IssueResolver(ABC):
         ...
 
     # ------------------------------------------------------------------
+    # Report content — each resolver defines its own Checks / Actions
+    # lines so the Resolution Report reflects the SOP that actually ran.
+    #
+    # Concrete resolvers override these. The default falls back to a
+    # generic derivation from step names so a resolver that forgets to
+    # override still produces a sensible report instead of an empty one.
+    # ------------------------------------------------------------------
+    def checks_performed(self, resolution: Resolution) -> list[str]:
+        return [
+            f"✓ {s.name}"
+            for s in resolution.steps
+            if s.status == "success" and s.name not in {
+                "Extract AWB",
+                "Generate Resolution Report",
+            }
+        ]
+
+    def actions_performed(self, resolution: Resolution) -> list[str]:  # noqa: ARG002
+        return []
+
+    # ------------------------------------------------------------------
     # Step helpers — shared by all concrete resolvers
     # ------------------------------------------------------------------
     @staticmethod

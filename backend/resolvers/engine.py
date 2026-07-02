@@ -16,6 +16,7 @@ from services.resolution_service import resolution_service
 
 from .base import IssueResolver, ProgressCb
 from .delivered_ofd_resolver import DeliveredButOFDResolver
+from .rto_unfreeze_resolver import RTOUnfreezeResolver
 
 logger = logging.getLogger(__name__)
 
@@ -24,6 +25,7 @@ class ResolverEngine:
     def __init__(self) -> None:
         self._registry: dict[str, IssueResolver] = {}
         self._register(DeliveredButOFDResolver())
+        self._register(RTOUnfreezeResolver())
 
     # ---------- registration ----------
     def _register(self, resolver: IssueResolver) -> None:
@@ -93,10 +95,21 @@ class ResolverEngine:
 
 
 def build_resolution_report(r: Resolution) -> str:
-    """Plain-text Resolution Report — mirrors resolution_report_blocks so that
-    the report never claims a step succeeded when it didn't."""
-    def _ok(step_name: str) -> bool:
-        return any(s.name == step_name and s.status == "success" for s in r.steps)
+    """Plain-text Resolution Report.
+
+    Delegates Checks / Actions vocabulary to the concrete resolver so each
+    SOP produces a report that matches the workflow it actually ran. Shared
+    code has NO SOP-specific branching — new resolvers plug in by overriding
+    `checks_performed` / `actions_performed` on `IssueResolver`.
+    """
+    resolver = resolver_engine.get(r.issue_type)
+    if resolver is not None:
+        checks = resolver.checks_performed(r)
+        actions = resolver.actions_performed(r)
+    else:
+        # Fallback: keep the report useful even for a stray issue_type
+        checks = [f"✓ {s.name}" for s in r.steps if s.status == "success"]
+        actions = []
 
     lines = [
         "────────────────────────",
@@ -107,25 +120,9 @@ def build_resolution_report(r: Resolution) -> str:
         "",
         "Checks Performed",
     ]
-    checks_done: list[str] = []
-    if _ok("Verify Shipment"):
-        checks_done.append("✓ Shipment Verified")
-    if _ok("Fetch Trip Details"):
-        checks_done.append("✓ Trip Details Fetched")
-    if _ok("Validate Trip Status"):
-        checks_done.append("✓ Trip Completed")
-    if _ok("Fetch User ID"):
-        checks_done.append("✓ User ID Retrieved")
-    lines += checks_done or ["—"]
-
+    lines += checks or ["—"]
     lines += ["", "Actions Performed"]
-    actions_done: list[str] = []
-    if _ok("Collect Reply"):
-        actions_done.append("✓ Update Payload Composed")
-    if _ok("Tracking Update API"):
-        actions_done.append("✓ Shipment Tracking Updated")
-    lines += actions_done or ["—"]
-
+    lines += actions or ["—"]
     lines += [
         "",
         f"Status: {'SUCCESS' if r.status == 'success' else r.status.upper()}",

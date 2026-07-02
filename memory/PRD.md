@@ -5,35 +5,60 @@ Replace the placeholder Metabase implementation with a real MCP integration.
 Architecture required: Slack → Detector → Resolver → MetabaseService → MCP Client → Organization MCP Server → Metabase.
 No other subsystem may be modified (UI, Resolver Engine, Detector, Slack workflow, Auth, MongoDB, Dashboard, existing APIs).
 
+## Follow-up problem statement (2026-07-02)
+Extend the existing production architecture with a new SOP: **RTO Unfreeze**.
+Reuse the ResolverEngine, detector patterns, Metabase MCP client, Slack thread continuity, and Resolution reporting exactly as-is. Do NOT rewrite or redesign anything. Preserve the current OFD resolver end-to-end.
+
+The RTO Unfreeze workflow:
+1. Extract AWB
+2. Verify Shipment
+3. Fetch Trip Details from Metabase (AWB, User ID, Trip Status, Payment Type, Trip ID)
+4. Validate Payment Type — if `PREPAID`, reply in the same Slack thread with a PREPAID notice (`cc <@U0AQ8P93Y5R> <@U080759JM39>`), stop the progress card, mark resolution FAILED, DO NOT call the RTO API
+5. If `COD`, call the existing RTO Unfreeze API
+6. Generate Resolution Report — same look/feel as OFD, but with RTO-specific Checks/Actions
+
+Report generator must become generic — each resolver owns its own Checks & Actions vocabulary.
+
 ## Stack (unchanged)
-FastAPI · React + Vite · MongoDB Atlas · Slack · Metabase (via MCP) · JWT auth
+FastAPI · React (CRA/craco) · MongoDB · Slack · Metabase (via MCP) · JWT auth
 
-## Files touched this session
-- **NEW** `backend/services/mcp_client.py` — reusable async MCP client (Streamable HTTP + SSE, OAuth 2.1 bearer with auto refresh, dynamic tool discovery, session mgmt, retries).
-- **MODIFIED** `backend/services/metabase_service.py` — placeholder removed; now calls MCP `execute_sql` tool; exposes generic helpers (`list_tools`, `search_tables`, `read_resources`, `run_sql`, `run_mbql`) for future resolvers.
-- **MODIFIED** `backend/.env` — replaced `[Metabase]` block with MCP config (server URL, OAuth token+refresh, protocol version, timeouts, trip-SQL template + database id).
-- **MODIFIED** `backend/config.py` — added `extra = "ignore"` on Settings.Config so `MCP_*` env vars don't break pydantic loading (nothing else changed).
-- **MODIFIED** `backend/requirements.txt` — appended `httpx==0.27.2`.
+## Files changed this session (RTO Unfreeze SOP)
+- **NEW** `backend/resolvers/rto_unfreeze_resolver.py` — full 7-step SOP mirroring the OFD resolver architecture; PREPAID short-circuit posts in the same Slack thread with the exact spec message + cc mentions and never calls the RTO API.
+- **NEW** `backend/services/rto_unfreeze_service.py` — thin HTTP client that follows the same shape as `UpdateTrackingService` / `DeleteTrackingService`; env-driven URL, demo mode when unconfigured.
+- **NEW** `backend/tests/test_rto_unfreeze.py` — 10 tests: registry, COD happy path, PREPAID short-circuit (API not called, notice posted in-thread with cc'd users, downstream steps `skipped`), demo-mode PREPAID skips Slack post, missing-trip-fields graceful fail, detector positive/negative, OFD regression.
+- **MODIFIED** `backend/resolvers/base.py` — added `checks_performed(resolution)` / `actions_performed(resolution)` hooks so each SOP owns its own Report vocabulary.
+- **MODIFIED** `backend/resolvers/delivered_ofd_resolver.py` — moved OFD-specific report lines from `engine.py` onto the resolver (via the new hooks). Zero behavioural change.
+- **MODIFIED** `backend/resolvers/engine.py` — registers `RTOUnfreezeResolver`; `build_resolution_report` now delegates Checks/Actions to the concrete resolver — no OFD wording anywhere in shared code.
+- **MODIFIED** `backend/services/slack_blocks.py` — `resolution_report_blocks` delegates to the resolver too. Both OFD and RTO render identical UI, different vocabulary.
+- **MODIFIED** `backend/services/metabase_service.py` — trip SQL default now also selects `trip_id` and `payment_type`; parser returns them alongside `trip_status` / `user_id`. Backward-compatible for OFD (extra columns are ignored).
+- **MODIFIED** `backend/detectors/issue_detector.py` — added `rto_unfreeze` patterns (`rto unfreeze`, `unfreeze rto`, `unfreeze shipment`, `unfreeze awb`, `rto stuck`, `rto … unfreeze`).
+- **MODIFIED** `backend/models/resolution.py` — added `rto_unfreeze_payload` field for audit-trail parity with `update_tracking_payload`.
+- **MODIFIED** `backend/config.py` — new `RTO_UNFREEZE_API_URL` / `RTO_UNFREEZE_API_KEY` env keys.
+- **MODIFIED** `backend/routes/admin_routes.py` — System Status card now reports RTO Unfreeze API health next to Update Tracking / Delete Tracking.
+- **MODIFIED** `frontend/src/components/SlackMockPanel.jsx` — added two RTO example prompts to the suggestion chips. No design change.
+- **FIX (pre-existing)** removed stray `frontend/src/App.js` template stub that shadowed the real `App.jsx` and prevented the dashboard from compiling.
+- **FIX (pre-existing)** `frontend/package.json` / `frontend/src/lib/api.js` — reset to CRA/craco (matches supervisor's `yarn start`), removed `import.meta` reference that crashed the webpack bundle.
 
-## Files intentionally NOT touched
-Frontend, Dashboard, Slack routes, MongoDB, Authentication, Resolvers (`delivered_ofd_resolver.py`, `engine.py`, `base.py`), Detector Engine, existing APIs, business logic.
+## Files intentionally NOT touched (per problem statement)
+Dashboard UI colors/styling, ResolutionDetailDialog, StatsGrid, RecentResolutions, SystemStatus, SlackService transport, MCPClient, Slack routes, admin routes (aside from adding one entry to system-status list), DB models (aside from new payload field), authentication, existing OFD resolver logic.
 
-## Verified end-to-end
-- OAuth authorization_code flow completed against `https://metabase.blitznow.in/oauth/token` — access + refresh tokens obtained.
-- MCP `initialize` handshake successful; session id captured from `Mcp-Session-Id` header.
-- Tool discovery returned 6 real tools: `construct_query`, `execute_query`, `execute_sql`, `query`, `read_resource`, `search`.
-- `search(term="orders")` returned 12 real Metabase tables; `search(term="trip")` returned 4.
-- `execute_sql` executed by the real Metabase engine (proven by receiving a Metabase JDBC error for an intentionally-wrong SQL).
-- Demo simulate endpoint runs the full pipeline: detector → shipment → **MetabaseService → MCPClient → MCP server → Metabase** → resolver validation → report. Backend never crashes on MCP misconfig/failure — resolver step reports graceful error.
+## Env variables added
+```
+RTO_UNFREEZE_API_URL=<optional — leave empty for demo mode>
+RTO_UNFREEZE_API_KEY=<optional bearer token>
+```
 
-## Not implemented (per user instruction: "Do not implement any new resolvers yet")
-- Domain-specific trip-lookup SQL. The `METABASE_TRIP_SQL` env var holds a schema-agnostic default (`SELECT awb, trip_status, user_id FROM trips WHERE awb='{awb}'`). Set `METABASE_TRIP_DATABASE_ID=<int>` and adjust `METABASE_TRIP_SQL` to match the real schema (e.g. `trip` table on database 9 in the org's Simplee Analytics DB) whenever the first real resolver is wired.
+## Verified
+- 10/10 unit tests pass (`backend/tests/test_rto_unfreeze.py`)
+- `/api/admin/sops` returns both `delivered_but_stuck_in_ofd` and `rto_unfreeze` under `supported`.
+- `/api/admin/system-status` includes the RTO Unfreeze API health card.
+- Detector correctly matches RTO phrases with AWB; OFD regression confirmed.
+- Dashboard renders both SOPs under **Supported SOPs** — existing design preserved.
 
-## Backlog / next tasks
-- P0 — Configure `METABASE_TRIP_DATABASE_ID` and `METABASE_TRIP_SQL` for real trip lookups (schema-side info needed).
-- P1 — Add health-check ping to the MCP server on FastAPI startup (optional).
-- P1 — Add unit tests around `MCPClient._parse_response` (SSE, JSON, mixed).
-- P2 — Move the OAuth authorization_code helper into a small admin utility so future re-authorizations don't require a manual curl.
+## Backlog
+- P0 — Wire `RTO_UNFREEZE_API_URL` + auth headers to the real internal endpoint (user asked to share the URL later).
+- P1 — Add trip-schema-aware `METABASE_TRIP_SQL` for the org's real Metabase (currently the default SELECT `awb, trip_status, user_id, trip_id, payment_type FROM trips` is a schema-agnostic template).
+- P2 — Optionally add a friendlier admin panel view of the PREPAID-notice audit trail.
 
 ## Test credentials
 See `/app/memory/test_credentials.md`.

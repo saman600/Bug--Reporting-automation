@@ -15,7 +15,8 @@ import {
 const SUGGESTIONS = [
   "AWB: GS1782763693 — Shipment delivered but stuck in OFD.",
   "Delivered but showing OFD for AWB GS9981726354",
-  "Order delivered but still showing OFD. AWB: GS5512847711",
+  "RTO unfreeze required for AWB BZ2245119807",
+  "Please unfreeze RTO shipment. AWB: BZN67512983",
 ];
 
 function StepIcon({ status }) {

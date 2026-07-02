@@ -55,6 +55,10 @@ class Settings(BaseSettings):
     delete_tracking_api_url: str = os.environ.get("DELETE_TRACKING_API_URL", "")
     delete_tracking_api_key: str = os.environ.get("DELETE_TRACKING_API_KEY", "")
 
+    # === RTO Unfreeze API ===
+    rto_unfreeze_api_url: str = os.environ.get("RTO_UNFREEZE_API_URL", "")
+    rto_unfreeze_api_key: str = os.environ.get("RTO_UNFREEZE_API_KEY", "")
+
     # === Demo Mode ===
     demo_mode: bool = _as_bool(os.environ.get("DEMO_MODE", "true"))
 

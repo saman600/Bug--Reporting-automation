@@ -71,6 +71,21 @@ ISSUE_PATTERNS: dict[str, dict] = {
             (re.compile(r"delivered\b.{0,60}?\bofd\b", re.I | re.S), 0.6),
         ],
     },
+    "rto_unfreeze": {
+        "label": "RTO Unfreeze",
+        "patterns": [
+            (re.compile(r"\brto\s+unfreeze\b", re.I), 1.0),
+            (re.compile(r"\bunfreeze\s+rto\b", re.I), 1.0),
+            (re.compile(r"\bunfreeze\s+the\s+rto\b", re.I), 1.0),
+            (re.compile(r"\brto\s+shipment\s+unfreeze\b", re.I), 1.0),
+            (re.compile(r"\bplease\s+unfreeze\s+rto\b", re.I), 1.0),
+            (re.compile(r"\brto\s+freeze\s+release\b", re.I), 0.9),
+            (re.compile(r"\bunfreeze\s+shipment\b", re.I), 0.8),
+            (re.compile(r"\bunfreeze\s+awb\b", re.I), 0.8),
+            (re.compile(r"\brto\s+stuck\b", re.I), 0.7),
+            (re.compile(r"\brto\b.{0,40}?\bunfreeze\b", re.I | re.S), 0.75),
+        ],
+    },
 }
 
 

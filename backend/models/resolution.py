@@ -48,4 +48,5 @@ class Resolution(BaseDocument):
     trip_details: Optional[dict[str, Any]] = None
     delete_tracking_payload: Optional[dict[str, Any]] = None
     update_tracking_payload: Optional[dict[str, Any]] = None
+    rto_unfreeze_payload: Optional[dict[str, Any]] = None
     report_text: Optional[str] = None
