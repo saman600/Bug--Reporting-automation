@@ -12,15 +12,31 @@ import asyncio
 import hashlib
 import hmac
 import logging
+import ssl
 import time
 from typing import Any, Optional
 
+import certifi
 from slack_sdk import WebClient
 from slack_sdk.errors import SlackApiError
 
 from config import get_settings
 
 logger = logging.getLogger(__name__)
+
+
+def _build_ssl_context() -> ssl.SSLContext:
+    """Return an SSLContext backed by certifi's CA bundle.
+
+    slack_sdk's WebClient uses Python's stdlib http.client, which — unlike
+    `requests` / `httpx` — falls back to the OS trust store. On many
+    developer machines (notably python.org macOS installs where
+    `Install Certificates.command` was never run) that trust store is
+    empty, causing CERTIFICATE_VERIFY_FAILED even though `requests` works
+    fine from the same interpreter. Passing an explicit certifi-backed
+    context makes the SDK behave like requests/httpx.
+    """
+    return ssl.create_default_context(cafile=certifi.where())
 
 
 class SlackService:
@@ -32,9 +48,11 @@ class SlackService:
         self.bug_channel_id = s.slack_bug_channel_id
 
         if self.bot_token:
-            self.client = WebClient(token=self.bot_token)
+            self.client = WebClient(token=self.bot_token, ssl=_build_ssl_context())
             self.is_configured = True
-            logger.info("[SLACK] configured with bot token")
+            logger.info(
+                f"[SLACK] configured with bot token (SSL via certifi {certifi.where()})"
+            )
         else:
             self.client = None
             self.is_configured = False

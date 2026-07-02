@@ -26,3 +26,6 @@ slack-sdk==3.33.0
 
 # HTTP client (used by MCP client → Metabase MCP server)
 httpx==0.27.2
+
+# CA bundle — used by SlackService so the SDK matches requests/httpx trust behaviour
+certifi>=2024.7.4
