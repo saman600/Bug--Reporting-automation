@@ -36,5 +36,11 @@
   },
   "resolutions": {
     "react-refresh": "^0.14.0"
+  },
+  "overrides": {
+    "react-refresh": "^0.14.0",
+    "react-scripts": {
+      "react-refresh": "^0.14.0"
+    }
   }
 }

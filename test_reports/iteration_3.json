@@ -1,0 +1,24 @@
+{
+  "summary": "Third-pass verification of react-refresh / ModuleScopePlugin fix now with npm `overrides` alongside yarn `resolutions`. All 7 test criteria pass: frontend compiles cleanly, login + dashboard + both SOPs render, Fast Refresh is active (37 react-refresh refs in bundle), fresh npm install hoists react-refresh@0.14.2 with no nested copy under react-scripts, backend RTO tests 10/10 pass, and the belt-and-braces stripModuleScopePlugin wrapper does not break CRACO.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_rto_unfreeze.py",
+    "/app/test_reports/pytest/test_rto_unfreeze.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "package.json now correctly provides BOTH `resolutions` (yarn) and `overrides` (npm). Verified via fresh `npm install` in /tmp/verify → react-refresh@0.14.2 at top level and NO nested copy under react-scripts/node_modules — matches the plugin's peer ^0.14.0.",
+    "craco.config.js: stripModuleScopePlugin() is called TWICE — once inside the primary webpack.configure() and again in a wrapping configure that runs AFTER withVisualEdits. The wrapper composes any prior configure fn (via `previousConfigure(cfg, context) || cfg`) so no plugin is dropped. Filter uses constructor.name so double-strip is idempotent (no errors on the second pass when the plugin is already gone).",
+    "visual-edits wrapper degrades cleanly when the package is absent — logs `[visual-edits] not installed — visual editing disabled.` and continues. No throw on MODULE_NOT_FOUND.",
+    "Fast Refresh is fully preserved: served bundle contains 37 `react-refresh` references, no FAST_REFRESH=false env var anywhere in frontend/.env, no `$RefreshReg$` errors in browser console."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (10/10)", "frontend": "100% (7/7 criteria)"},
+  "test_credentials": "admin@opsflow.io / opsflow123 (works, seeded via ADMIN_EMAIL/ADMIN_PASSWORD)",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Verification results: (1) `tail -1 /var/log/supervisor/frontend.out.log` = `webpack compiled successfully`. Two historical `Module not found: /app/frontend/src/index.js` lines exist earlier in the log from a previous restart cycle — all subsequent restarts compiled cleanly, so this is stale, not current state. (2) /login renders with login-email-input, login-password-input, login-submit-button; no `Module not found`, `react-refresh/runtime`, `require is not defined`, `$RefreshReg$`, or `Failed to compile` text on page. (3) Login as admin@opsflow.io / opsflow123 succeeds → dashboard-root visible, sop-active-delivered_but_stuck_in_ofd and sop-active-rto_unfreeze both visible. (4) Bundle grep count for `react-refresh` = 37; no FAST_REFRESH env var. (5) `/tmp/verify` fresh npm install of the frontend package.json resolves react-refresh@0.14.2 at top level with NO nested copy at node_modules/react-scripts/node_modules/react-refresh. (6) `pytest tests/test_rto_unfreeze.py -v` = 10 passed, 0 failed in 1.01s. (7) Zero browser console errors captured during the full login → dashboard flow. No action items.",
+  "rca of the issue": "PRIOR ISSUE: @pmmmwh/react-refresh-webpack-plugin@0.5.17 (nested inside react-scripts@5.0.1) uses ProvidePlugin to inject an ABSOLUTE path to its own RefreshUtils.js, which then `require('react-refresh/runtime')`. When react-refresh doesn't match the plugin's peer (^0.14.0), CRA's ModuleScopePlugin rejects the absolute path as outside src/. The iteration_2 fix used only yarn `resolutions`, but user's local Mac workflow runs `npm start` which ignores `resolutions`. FIX IN THIS ITERATION: (a) package.json adds `overrides: { react-refresh: ^0.14.0, react-scripts: { react-refresh: ^0.14.0 } }` so npm also hoists react-refresh 0.14.x; (b) craco.config.js adds a belt-and-braces wrapping configure that re-runs stripModuleScopePlugin AFTER withVisualEdits. All verifications pass — the fix is complete for both yarn AND npm workflows."
+}
