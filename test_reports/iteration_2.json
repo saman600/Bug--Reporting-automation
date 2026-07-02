@@ -1,0 +1,29 @@
+{
+  "summary": "Retest of the react-refresh / ModuleScopePlugin fix. Frontend compiles cleanly, login + dashboard + both SOPs render, react-refresh 0.14.2 is hoisted and Fast Refresh is enabled, and all 10 backend RTO unfreeze tests still pass.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_rto_unfreeze.py"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "craco.config.js correctly filters ModuleScopePlugin by constructor.name; keeps all other resolve plugins (SRI, module-not-found messages) intact — clean, targeted fix.",
+    "package.json `resolutions: { react-refresh: ^0.14.0 }` matches the peer of @pmmmwh/react-refresh-webpack-plugin@0.5.17 — proper root-cause fix (not a workaround like FAST_REFRESH=false).",
+    "No regressions in @ alias, dev server config, or visual-edits wrapper."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (10/10)", "frontend": "100% (all criteria met)"},
+  "test_credentials": "admin@opsflow.io / opsflow123 (seeded, works)",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Frontend build is healthy after the ModuleScopePlugin + react-refresh 0.14.2 fix. Verified: (1) supervisor frontend log shows 'webpack compiled successfully' with no 'Module not found' lines; (2) /login renders sign-in form with data-testid login-email-input & login-password-input, no compile banner, no react-refresh runtime error; (3) admin login lands on '/' with data-testid='dashboard-root' visible; (4) both SOPs data-testid='sop-active-delivered_but_stuck_in_ofd' and data-testid='sop-active-rto_unfreeze' present under Supported SOPs; (5) served bundle contains 37 'react-refresh' references => Fast Refresh still active, and no FAST_REFRESH=false env var is set; (6) node_modules/react-refresh/package.json reports version 0.14.2; (7) backend regression: `pytest tests/test_rto_unfreeze.py -v` = 10 passed, 0 failed. No action items for main agent.",
+  "rca of the issue": "PRIOR ISSUE (already fixed by main agent): @pmmmwh/react-refresh-webpack-plugin@0.5.17 (peer react-refresh ^0.14.0) was paired with react-refresh 0.11.0 pinned by react-scripts 5.0.1. The plugin injected an ABSOLUTE path to react-refresh/runtime.js which CRA's ModuleScopePlugin rejected (any path outside src/ is illegal). MITIGATION: (a) craco filters ModuleScopePlugin from webpack.resolve.plugins so the injected runtime resolves, (b) yarn `resolutions` hoists react-refresh to 0.14.2 which matches the plugin's peer, (c) node_modules/.cache cleared. Both fixes verified active in this retest — nothing to redo."
+}

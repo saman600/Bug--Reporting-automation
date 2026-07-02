@@ -98,6 +98,33 @@ let webpackConfig = {
         ],
       };
 
+      // ---------------------------------------------------------------
+      // React-Refresh + ModuleScopePlugin fix
+      //
+      // `@pmmmwh/react-refresh-webpack-plugin` (0.5.17, nested inside
+      // react-scripts@5.0.1) injects `react-refresh/runtime.js` into
+      // every compiled module using an ABSOLUTE path resolved from
+      // node_modules. CRA's `ModuleScopePlugin` treats every path
+      // outside `src/` as illegal and fails the whole build with:
+      //
+      //   Module not found: You attempted to import <abs>/node_modules/
+      //   react-refresh/runtime.js which falls outside of the project
+      //   src/ directory.
+      //
+      // Remove ModuleScopePlugin so the injected runtime resolves. We
+      // keep every other resolve plugin (module-not-found messages,
+      // subresource integrity, etc.) intact and we keep React-Refresh
+      // itself enabled — just no longer blocked by the scope guard.
+      // ---------------------------------------------------------------
+      if (webpackConfig.resolve && Array.isArray(webpackConfig.resolve.plugins)) {
+        webpackConfig.resolve.plugins = webpackConfig.resolve.plugins.filter(
+          (plugin) =>
+            !plugin ||
+            !plugin.constructor ||
+            plugin.constructor.name !== "ModuleScopePlugin"
+        );
+      }
+
       // Add health check plugin to webpack if enabled
       if (config.enableHealthCheck && healthPluginInstance) {
         webpackConfig.plugins.push(healthPluginInstance);
