@@ -93,7 +93,11 @@ class ResolverEngine:
 
 
 def build_resolution_report(r: Resolution) -> str:
-    """Plain-text Resolution Report (matches the spec exactly)."""
+    """Plain-text Resolution Report — mirrors resolution_report_blocks so that
+    the report never claims a step succeeded when it didn't."""
+    def _ok(step_name: str) -> bool:
+        return any(s.name == step_name and s.status == "success" for s in r.steps)
+
     lines = [
         "────────────────────────",
         "Resolution Report",
@@ -103,25 +107,22 @@ def build_resolution_report(r: Resolution) -> str:
         "",
         "Checks Performed",
     ]
-    checks_done = []
-    if any(s.name == "Verify Shipment" and s.status == "success" for s in r.steps):
+    checks_done: list[str] = []
+    if _ok("Verify Shipment"):
         checks_done.append("✓ Shipment Verified")
-    if any(
-        s.name == "Validate Trip Status" and s.status == "success" for s in r.steps
-    ):
+    if _ok("Fetch Trip Details"):
+        checks_done.append("✓ Trip Details Fetched")
+    if _ok("Validate Trip Status"):
         checks_done.append("✓ Trip Completed")
-    if any(s.name == "Fetch Trip Details" and s.status == "success" for s in r.steps):
+    if _ok("Fetch User ID"):
         checks_done.append("✓ User ID Retrieved")
     lines += checks_done or ["—"]
 
     lines += ["", "Actions Performed"]
-    actions_done = []
-    if any(
-        s.name == "Remove Duplicate Delivered Tracking" and s.status == "success"
-        for s in r.steps
-    ):
-        actions_done.append("✓ Duplicate Delivered Tracking Removed")
-    if any(s.name == "Update Tracking" and s.status == "success" for s in r.steps):
+    actions_done: list[str] = []
+    if _ok("Collect Reply"):
+        actions_done.append("✓ Update Payload Composed")
+    if _ok("Tracking Update API"):
         actions_done.append("✓ Shipment Tracking Updated")
     lines += actions_done or ["—"]
 

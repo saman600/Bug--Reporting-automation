@@ -1,28 +1,32 @@
 """Slack Events API + Interactivity endpoints.
 
-Two endpoints (both production-correct):
+Two endpoints:
 
-  POST /api/slack/events
-      - URL verification handshake
-      - message + app_mention events
-      - signature-verified (skipped in demo mode when SLACK_SIGNING_SECRET is empty)
+  POST /api/slack/events           — message + app_mention events
+  POST /api/slack/interactivity    — block_actions (Resolve / Cancel button clicks)
 
-  POST /api/slack/interactivity
-      - Button clicks ('Resolve' / 'Cancel') on the detection card
-      - Slack sends application/x-www-form-urlencoded with a `payload=` field
+Both endpoints:
+  - Verify Slack signature (v0 HMAC) when SLACK_SIGNING_SECRET is set.
+  - Acknowledge Slack with an immediate 200 OK inside the 3-second budget;
+    heavy work runs in FastAPI BackgroundTasks after the ack is flushed.
+  - Log every stage (request received, verified, parsed, dispatched) so
+    silent failures are impossible to miss.
+
+IMPORTANT — Slack app configuration required for the buttons to work:
+  Slack app → Interactivity & Shortcuts → Interactivity ON
+  Request URL: https://<your-public-host>/api/slack/interactivity
 """
 from __future__ import annotations
 
 import json
 import logging
-import re
 import uuid
 from typing import Any
+from urllib.parse import parse_qs
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Request
 from fastapi.responses import JSONResponse
 
-from database import db
 from detectors.issue_detector import detect
 from resolvers.engine import resolver_engine
 from services.resolution_service import resolution_service
@@ -53,21 +57,30 @@ def _remember(event_id: str) -> bool:
     return True
 
 
-# ---------------- /events ----------------
+def _verify_slack(request: Request, body_str: str) -> None:
+    """Signature guard. Raises 401 if verification fails.
+    In demo (no signing secret) the check is bypassed with a warning log."""
+    if not slack_service.signing_secret:
+        return
+    ts = request.headers.get("X-Slack-Request-Timestamp", "")
+    sig = request.headers.get("X-Slack-Signature", "")
+    if not ts or not sig or not slack_service.verify_signature(ts, body_str, sig):
+        logger.warning(
+            f"[SLACK] signature check FAILED path={request.url.path} "
+            f"has_ts={bool(ts)} has_sig={bool(sig)}"
+        )
+        raise HTTPException(status_code=401, detail="Invalid Slack signature")
+
+
+# =====================================================================
+# /events — inbound message stream
+# =====================================================================
 @router.post("/events")
 async def slack_events(request: Request, bg: BackgroundTasks):
-    print("========== SLACK EVENT RECEIVED ==========")
-
     body_bytes = await request.body()
     body_str = body_bytes.decode("utf-8")
-
-    # Signature check (skipped in demo when no secret)
-    if slack_service.signing_secret:
-        ts = request.headers.get("X-Slack-Request-Timestamp", "")
-        sig = request.headers.get("X-Slack-Signature", "")
-        if not ts or not sig or not slack_service.verify_signature(ts, body_str, sig):
-            logger.warning("[SLACK-EVENTS] signature verification failed")
-            raise HTTPException(status_code=401, detail="Invalid Slack signature")
+    logger.info(f"[SLACK-EVENTS] received len={len(body_bytes)}B")
+    _verify_slack(request, body_str)
 
     try:
         payload = json.loads(body_str)
@@ -81,24 +94,27 @@ async def slack_events(request: Request, bg: BackgroundTasks):
     if ptype == "event_callback":
         event_id = payload.get("event_id", "")
         if not _remember(event_id):
+            logger.info(f"[SLACK-EVENTS] duplicate event_id={event_id}")
             return JSONResponse({"status": "duplicate"})
 
         event = payload.get("event") or {}
         if event.get("bot_id") or event.get("subtype") in (
-            "bot_message",
-            "message_changed",
-            "message_deleted",
+            "bot_message", "message_changed", "message_deleted",
         ):
             return JSONResponse({"status": "ignored"})
 
         if event.get("type") in ("message", "app_mention"):
+            logger.info(
+                f"[SLACK-EVENTS] dispatch message ts={event.get('ts')} "
+                f"ch={event.get('channel')} user={event.get('user')}"
+            )
             bg.add_task(_handle_message_event, event)
 
     return JSONResponse({"status": "ok"})
 
 
 async def _handle_message_event(event: dict) -> None:
-    """Detect issue → reply with Resolve/Cancel card."""
+    """Detect issue → post 'Resolve / Cancel' card in the same thread."""
     try:
         text = (event.get("text") or "").strip()
         channel_id = event.get("channel")
@@ -108,28 +124,30 @@ async def _handle_message_event(event: dict) -> None:
 
         if not text or not channel_id or not message_ts:
             return
-
         # Only react to root-level messages
         if event.get("thread_ts") and event.get("thread_ts") != event.get("ts"):
             return
-
         # Channel filter (only when configured)
         if slack_service.bug_channel_id and channel_id != slack_service.bug_channel_id:
-            logger.info("[SLACK-EVENTS] channel mismatch — ignoring")
+            logger.info(f"[SLACK-EVENTS] channel {channel_id} ≠ {slack_service.bug_channel_id} — ignoring")
             return
 
         match = detect(text)
         if not match:
             logger.info(f"[SLACK-EVENTS] no issue detected ts={message_ts}")
             return
+        logger.info(
+            f"[SLACK-EVENTS] issue detected: {match.issue_type} awb={match.awb} "
+            f"phrase={match.matched_phrase!r} conf={match.confidence}"
+        )
 
-        # Dedupe by thread
+        # Dedupe by thread — one resolution per bug thread
         existing = await resolution_service.find_by_thread(thread_ts)
         if existing:
             logger.info(f"[SLACK-EVENTS] already processed thread {thread_ts}")
             return
 
-        # Pre-create the resolution record so the button payload can carry its id
+        # Pre-create the resolution record so the button payload carries its id
         from models.resolution import Resolution
 
         user_info = await slack_service.get_user_info(user_id) if user_id else None
@@ -150,11 +168,8 @@ async def _handle_message_event(event: dict) -> None:
         )
         await resolution_service.create(resolution)
 
-        # Post the detection card
         blocks = detection_blocks(
-            awb=match.awb,
-            issue_label=match.issue_label,
-            resolution_id=resolution.id,
+            awb=match.awb, issue_label=match.issue_label, resolution_id=resolution.id,
         )
         await slack_service.post_message(
             channel_id=channel_id,
@@ -162,186 +177,193 @@ async def _handle_message_event(event: dict) -> None:
             thread_ts=thread_ts,
             blocks=blocks,
         )
-        logger.info(f"[SLACK-EVENTS] detection card posted for {match.awb}")
+        logger.info(f"[SLACK-EVENTS] detection card posted for awb={match.awb} resolution_id={resolution.id}")
 
     except Exception as e:  # noqa: BLE001
         logger.error(f"[SLACK-EVENTS] handler error: {e}", exc_info=True)
 
 
-# ---------------- /interactivity ----------------
+# =====================================================================
+# /interactivity — Resolve / Cancel button clicks
+# =====================================================================
 @router.post("/interactivity")
 async def slack_interactivity(request: Request, bg: BackgroundTasks):
+    """Slack sends application/x-www-form-urlencoded with a `payload=` field
+    containing a JSON blob. We MUST reply 200 within 3 seconds — so we parse,
+    dispatch to a background task, and return immediately.
+    """
     body_bytes = await request.body()
     body_str = body_bytes.decode("utf-8")
+    logger.info(f"[SLACK-INTERACT] received len={len(body_bytes)}B ct={request.headers.get('content-type','')}")
 
-    if slack_service.signing_secret:
-        ts = request.headers.get("X-Slack-Request-Timestamp", "")
-        sig = request.headers.get("X-Slack-Signature", "")
-        if not ts or not sig or not slack_service.verify_signature(ts, body_str, sig):
-            raise HTTPException(status_code=401, detail="Invalid Slack signature")
+    _verify_slack(request, body_str)
 
-    # Slack sends application/x-www-form-urlencoded with payload=<json>
-    form = await request.form()
-    raw = form.get("payload")
-    if not raw:
+    # Parse the URL-encoded form directly from the raw body (does NOT depend
+    # on `await request.form()`, which would fail if body was already read).
+    form = parse_qs(body_str, keep_blank_values=True)
+    raw_payload = (form.get("payload") or [None])[0]
+    if not raw_payload:
+        logger.warning("[SLACK-INTERACT] missing payload field in form body")
         raise HTTPException(status_code=400, detail="Missing payload")
     try:
-        payload = json.loads(raw)
+        payload: dict[str, Any] = json.loads(raw_payload)
     except Exception:
+        logger.warning("[SLACK-INTERACT] payload JSON parse failed")
         raise HTTPException(status_code=400, detail="Invalid payload JSON")
 
-    if payload.get("type") != "block_actions":
+    ptype = payload.get("type")
+    if ptype != "block_actions":
+        logger.info(f"[SLACK-INTERACT] ignoring non-block_actions type={ptype!r}")
         return JSONResponse({"status": "ignored"})
 
     actions = payload.get("actions") or []
     if not actions:
+        logger.info("[SLACK-INTERACT] no actions in payload")
         return JSONResponse({"status": "ignored"})
 
     action = actions[0]
     action_id = action.get("action_id")
     resolution_id = action.get("value")
     channel_id = (payload.get("channel") or {}).get("id")
-    msg_ts = (payload.get("container") or {}).get("message_ts")
+    msg_ts = (payload.get("container") or {}).get("message_ts") or (payload.get("message") or {}).get("ts")
     user = payload.get("user") or {}
+    user_name = user.get("name") or user.get("username") or user.get("id")
+    logger.info(
+        f"[SLACK-INTERACT] action_id={action_id!r} resolution_id={resolution_id} "
+        f"channel={channel_id} msg_ts={msg_ts} user={user_name}"
+    )
 
     if action_id == "opsflow_cancel":
         bg.add_task(
             _handle_cancel,
-            resolution_id=resolution_id,
-            channel_id=channel_id,
-            msg_ts=msg_ts,
-            user_name=user.get("name") or user.get("id"),
+            resolution_id=resolution_id, channel_id=channel_id, msg_ts=msg_ts,
+            user_name=user_name,
         )
     elif action_id == "opsflow_resolve":
         bg.add_task(
             _handle_resolve,
-            resolution_id=resolution_id,
-            channel_id=channel_id,
-            msg_ts=msg_ts,
-            user_id=user.get("id"),
-            user_name=user.get("name") or user.get("id"),
+            resolution_id=resolution_id, channel_id=channel_id, msg_ts=msg_ts,
+            user_id=user.get("id"), user_name=user_name,
         )
+    else:
+        logger.warning(f"[SLACK-INTERACT] unknown action_id={action_id!r}")
 
+    # Immediate 200 ack — Slack requires reply within 3s. Heavy work is in bg.
     return JSONResponse({"status": "ok"})
 
 
 async def _handle_cancel(*, resolution_id, channel_id, msg_ts, user_name):
-    await resolution_service.update(
-        resolution_id, {"status": "cancelled", "triggered_by": user_name}
-    )
-    if msg_ts:
-        await slack_service.update_message(
-            channel_id=channel_id,
-            ts=msg_ts,
-            text="OpsFlow Assistant — cancelled by user",
-            blocks=[
-                {
-                    "type": "section",
-                    "text": {
-                        "type": "mrkdwn",
-                        "text": f":x:  *Resolution cancelled* by *{user_name}*",
-                    },
-                }
-            ],
+    logger.info(f"[SLACK-INTERACT] cancel resolution_id={resolution_id} by={user_name}")
+    try:
+        await resolution_service.update(
+            resolution_id, {"status": "cancelled", "triggered_by": user_name}
         )
+        if msg_ts:
+            await slack_service.update_message(
+                channel_id=channel_id, ts=msg_ts,
+                text="OpsFlow Assistant — cancelled by user",
+                blocks=[{
+                    "type": "section",
+                    "text": {"type": "mrkdwn", "text": f":x:  *Resolution cancelled* by *{user_name}*"},
+                }],
+            )
+    except Exception as e:  # noqa: BLE001
+        logger.error(f"[SLACK-INTERACT] cancel failed: {e}", exc_info=True)
 
 
 async def _handle_resolve(*, resolution_id, channel_id, msg_ts, user_id, user_name):
-    """Run the resolver, edit the original message live, then post the report."""
-    doc = await resolution_service.get(resolution_id)
-    if not doc:
-        logger.error(f"[SLACK-INTERACT] resolution {resolution_id} not found")
-        return
-    thread_ts = doc.get("slack_thread_ts")
+    """Run the resolver, edit the original card live, then post the report."""
+    logger.info(f"[SLACK-INTERACT] resolve resolution_id={resolution_id} by={user_name}")
+    try:
+        doc = await resolution_service.get(resolution_id)
+        if not doc:
+            logger.error(f"[SLACK-INTERACT] resolution {resolution_id} not found in DB")
+            if msg_ts:
+                await slack_service.update_message(
+                    channel_id=channel_id, ts=msg_ts,
+                    text="OpsFlow Resolver — record missing",
+                    blocks=[{"type": "section", "text": {"type": "mrkdwn",
+                            "text": ":warning: *Resolution record not found — cannot proceed.*"}}],
+                )
+            return
+        thread_ts = doc.get("slack_thread_ts")
 
-    from detectors.issue_detector import IssueMatch
-
-    match = IssueMatch(
-        issue_type=doc["issue_type"],
-        issue_label=doc["issue_label"],
-        awb=doc["awb"],
-        matched_phrase="",
-        confidence=1.0,
-    )
-
-    # Replace the original 'Resolve / Cancel' card with a live progress card
-    if msg_ts:
-        await slack_service.update_message(
-            channel_id=channel_id,
-            ts=msg_ts,
-            text="OpsFlow Resolver — running",
-            blocks=[
-                {
-                    "type": "section",
-                    "text": {
-                        "type": "mrkdwn",
-                        "text": f":hourglass_flowing_sand:  *Resolving…* — triggered by *{user_name}*",
-                    },
-                }
-            ],
-        )
-
-    async def _on_progress(r) -> None:
-        # Post a single live progress reply, updating it as steps complete.
-        nonlocal _progress_ts
-        blocks = step_progress_blocks(r)
-        if _progress_ts is None:
-            resp = await slack_service.post_message(
-                channel_id=channel_id,
-                text="OpsFlow Resolver — live",
-                thread_ts=thread_ts,
-                blocks=blocks,
-            )
-            if resp and resp.get("ts"):
-                _progress_ts = resp["ts"]
-        else:
+        # Replace the 'Resolve / Cancel' card with a 'running' card
+        if msg_ts:
             await slack_service.update_message(
-                channel_id=channel_id,
-                ts=_progress_ts,
-                text="OpsFlow Resolver — live",
-                blocks=blocks,
+                channel_id=channel_id, ts=msg_ts,
+                text="OpsFlow Resolver — running",
+                blocks=[{
+                    "type": "section",
+                    "text": {"type": "mrkdwn",
+                             "text": f":hourglass_flowing_sand:  *Resolving…* — triggered by *{user_name}*"},
+                }],
             )
 
-    _progress_ts: str | None = None
+        # Live progress: single pinned thread reply, updated per step
+        _progress_ts: dict[str, Any] = {"ts": None}
 
-    # Reuse the pre-created Resolution by updating it (do NOT create a duplicate).
-    # ResolverEngine.run() creates a new Resolution doc; here we instead use the
-    # existing pending doc, advance it through the resolver directly.
-    from models.resolution import Resolution
+        async def _on_progress(r) -> None:
+            blocks = step_progress_blocks(r)
+            if _progress_ts["ts"] is None:
+                resp = await slack_service.post_message(
+                    channel_id=channel_id, text="OpsFlow Resolver — live",
+                    thread_ts=thread_ts, blocks=blocks,
+                )
+                if resp and resp.get("ts"):
+                    _progress_ts["ts"] = resp["ts"]
+            else:
+                await slack_service.update_message(
+                    channel_id=channel_id, ts=_progress_ts["ts"],
+                    text="OpsFlow Resolver — live", blocks=blocks,
+                )
 
-    resolution = Resolution(**{k: v for k, v in doc.items() if k != "_id"})
-    resolution.status = "running"
-    resolution.triggered_by = user_name
-    await resolution_service.save_full(resolution)
+        # Rehydrate existing pending Resolution so we don't create a duplicate
+        from models.resolution import Resolution
 
-    resolver = resolver_engine.get(match.issue_type)
-    if resolver is None:
+        resolution = Resolution(**{k: v for k, v in doc.items() if k != "_id"})
+        # Reset step history so each click is a clean run (avoids duplicated
+        # steps if Resolve is clicked twice on the same record).
+        resolution.steps = []
+        resolution.status = "running"
+        resolution.completed_at = None
+        resolution.triggered_by = user_name
+        await resolution_service.save_full(resolution)
+
+        resolver = resolver_engine.get(resolution.issue_type)
+        if resolver is None:
+            logger.error(f"[SLACK-INTERACT] no resolver registered for {resolution.issue_type}")
+            await slack_service.post_message(
+                channel_id=channel_id,
+                text=":warning: No resolver registered for this issue.",
+                thread_ts=thread_ts,
+            )
+            return
+
+        async def _emit(r):
+            await resolution_service.save_full(r)
+            await _on_progress(r)
+
+        try:
+            await resolver.resolve(resolution, on_progress=_emit)
+        except Exception as e:  # noqa: BLE001
+            logger.error(f"[SLACK-INTERACT] resolver crashed: {e}", exc_info=True)
+            resolution.status = "failed"
+
+        from resolvers.engine import build_resolution_report
+
+        resolution.report_text = build_resolution_report(resolution)
+        await resolution_service.save_full(resolution)
+
         await slack_service.post_message(
             channel_id=channel_id,
-            text=":warning: No resolver registered for this issue.",
+            text="OpsFlow Resolver — Resolution Report",
             thread_ts=thread_ts,
+            blocks=resolution_report_blocks(resolution),
         )
-        return
-
-    async def _emit(r):
-        await resolution_service.save_full(r)
-        await _on_progress(r)
-
-    try:
-        await resolver.resolve(resolution, on_progress=_emit)
+        logger.info(
+            f"[SLACK-INTERACT] resolve done resolution_id={resolution_id} "
+            f"final_status={resolution.status}"
+        )
     except Exception as e:  # noqa: BLE001
-        logger.error(f"[SLACK-INTERACT] resolver crashed: {e}", exc_info=True)
-        resolution.status = "failed"
-
-    # Final report
-    from resolvers.engine import build_resolution_report
-
-    resolution.report_text = build_resolution_report(resolution)
-    await resolution_service.save_full(resolution)
-
-    await slack_service.post_message(
-        channel_id=channel_id,
-        text="OpsFlow Resolver — Resolution Report",
-        thread_ts=thread_ts,
-        blocks=resolution_report_blocks(resolution),
-    )
+        logger.error(f"[SLACK-INTERACT] resolve handler crashed: {e}", exc_info=True)

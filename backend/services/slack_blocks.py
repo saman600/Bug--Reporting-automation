@@ -90,56 +90,50 @@ def step_progress_blocks(resolution: Resolution) -> list[dict]:
 
 
 def resolution_report_blocks(resolution: Resolution) -> list[dict]:
-    """Final Resolution Report."""
+    """Final Resolution Report.
+
+    Only shows a ✓ line when the *specific* step actually succeeded — never
+    infers a check from a sibling step. This is critical for the "Fetch User
+    ID" line, which previously reused the Fetch-Trip-Details step and would
+    show ✓ even when user_id came back as None.
+    """
     status_emoji = "✅" if resolution.status == "success" else "❌"
     status_text = "SUCCESS" if resolution.status == "success" else resolution.status.upper()
 
-    checks = []
-    actions = []
-    for s in resolution.steps:
-        if s.status != "success":
-            continue
-        if s.name == "Verify Shipment":
-            checks.append("✓ Shipment Verified")
-        if s.name == "Fetch Trip Details":
-            checks.append("✓ User ID Retrieved")
-        if s.name == "Validate Trip Status":
-            checks.append("✓ Trip Completed")
-        if s.name == "Remove Duplicate Delivered Tracking":
-            actions.append("✓ Duplicate Delivered Tracking Removed")
-        if s.name == "Update Tracking":
-            actions.append("✓ Shipment Tracking Updated")
+    def _succeeded(step_name: str) -> bool:
+        return any(s.name == step_name and s.status == "success" for s in resolution.steps)
+
+    checks: list[str] = []
+    actions: list[str] = []
+    if _succeeded("Verify Shipment"):
+        checks.append("✓ Shipment Verified")
+    if _succeeded("Fetch Trip Details"):
+        checks.append("✓ Trip Details Fetched")
+    if _succeeded("Validate Trip Status"):
+        checks.append("✓ Trip Completed")
+    if _succeeded("Fetch User ID"):
+        checks.append("✓ User ID Retrieved")
+    if _succeeded("Collect Reply"):
+        actions.append("✓ Update Payload Composed")
+    if _succeeded("Tracking Update API"):
+        actions.append("✓ Shipment Tracking Updated")
 
     return [
-        {
-            "type": "header",
-            "text": {"type": "plain_text", "text": f"{status_emoji}  Resolution Report"},
-        },
-        {
-            "type": "section",
-            "fields": [
-                {"type": "mrkdwn", "text": f"*Shipment*\n`{resolution.awb}`"},
-                {"type": "mrkdwn", "text": f"*Issue*\n{resolution.issue_label}"},
-            ],
-        },
+        {"type": "header",
+         "text": {"type": "plain_text", "text": f"{status_emoji}  Resolution Report"}},
+        {"type": "section",
+         "fields": [
+             {"type": "mrkdwn", "text": f"*Shipment*\n`{resolution.awb}`"},
+             {"type": "mrkdwn", "text": f"*Issue*\n{resolution.issue_label}"},
+         ]},
         {"type": "divider"},
-        {
-            "type": "section",
-            "text": {
-                "type": "mrkdwn",
-                "text": "*Checks Performed*\n" + ("\n".join(checks) if checks else "—"),
-            },
-        },
-        {
-            "type": "section",
-            "text": {
-                "type": "mrkdwn",
-                "text": "*Actions Performed*\n" + ("\n".join(actions) if actions else "—"),
-            },
-        },
+        {"type": "section",
+         "text": {"type": "mrkdwn",
+                  "text": "*Checks Performed*\n" + ("\n".join(checks) if checks else "—")}},
+        {"type": "section",
+         "text": {"type": "mrkdwn",
+                  "text": "*Actions Performed*\n" + ("\n".join(actions) if actions else "—")}},
         {"type": "divider"},
-        {
-            "type": "section",
-            "text": {"type": "mrkdwn", "text": f"*Status*  •  `{status_text}`"},
-        },
+        {"type": "section",
+         "text": {"type": "mrkdwn", "text": f"*Status*  •  `{status_text}`"}},
     ]

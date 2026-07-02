@@ -6,17 +6,42 @@ should never re-parse raw text.
 
 Future SOPs (COD, Inventory, Payments, Rider Issues) only need new entries in
 ISSUE_PATTERNS — no Slack-listener changes required.
+
+AWB extraction is centralised in `extract_awb()` / `AWB_REGEX`. Every part of
+the codebase that needs to identify an AWB (detector, resolvers, admin,
+CLI helpers) MUST import from this module — no per-resolver regexes.
 """
 from dataclasses import dataclass
 from typing import Optional
 import re
 
 
-# Match GS-prefixed AWBs OR generic 8–18 alphanumeric AWB-looking tokens
-_AWB_PATTERNS = [
-    re.compile(r"\b(GS\d{6,18})\b", re.IGNORECASE),
-    re.compile(r"\bAWB[:\s#]*([A-Z0-9]{6,20})\b", re.IGNORECASE),
-]
+# ---------------------------------------------------------------------------
+# Centralised AWB pattern.
+#
+# Production Blitz AWBs observed live via Metabase:
+#     GS…       (legacy)
+#     BZ…, BZN…, BZNYB…, BZN67…    (current Blitz series)
+#     NKB…, NVB…, MBN…              (partner / warehouse series)
+# The pattern intentionally captures ANY 2–6 letter prefix followed by 4–20
+# alphanumerics — this catches every Blitz shipment series without needing a
+# code change when a new prefix is introduced.
+#
+# We also accept an explicit "AWB: <token>" style typed by ops in Slack.
+# ---------------------------------------------------------------------------
+_AWB_TOKEN = r"[A-Z]{2,6}[A-Z0-9]{4,20}"
+
+AWB_REGEX = re.compile(rf"\b({_AWB_TOKEN})\b", re.IGNORECASE)
+_AWB_LABELLED = re.compile(rf"\bAWB[:\s#\-]*([A-Z0-9]{{6,26}})\b", re.IGNORECASE)
+
+# Words that superficially match the AWB shape but are never AWBs. Extend as
+# false positives are observed — kept small to stay high-precision.
+_AWB_BLOCKLIST = {
+    "SHIPMENT", "TRACKING", "DELIVERED", "PENDING", "COMPLETED", "OFD",
+    "AGEING", "AGING", "STATUS", "UPDATE", "REPORT", "BLITZ", "SLACK",
+    "MESSAGE", "ORDER", "REPLY", "CHANNEL", "CANCELLED", "SUCCESS", "FAILED",
+    "OPSFLOW", "RESOLVER", "METABASE", "URGENT",
+}
 
 
 @dataclass
@@ -36,24 +61,48 @@ ISSUE_PATTERNS: dict[str, dict] = {
         "patterns": [
             (re.compile(r"delivered\s+but\s+stuck\s+in\s+ageing", re.I), 1.0),
             (re.compile(r"delivered\s+but\s+showing\s+ofd", re.I), 1.0),
+            (re.compile(r"delivered\s+but\s+still\s+showing\s+ofd", re.I), 1.0),
             (re.compile(r"shipment\s+delivered\s+but\s+stuck\s+in\s+ofd", re.I), 1.0),
             (re.compile(r"shipment\s+delivered\s+but\s+ofd", re.I), 0.95),
             (re.compile(r"order\s+delivered\s+but\s+still\s+showing\s+ofd", re.I), 0.95),
             (re.compile(r"delivered\s+but\s+ofd", re.I), 0.85),
             (re.compile(r"stuck\s+in\s+ofd", re.I), 0.7),
+            # Catch-all: "delivered … ofd" within a reasonable window
+            (re.compile(r"delivered\b.{0,60}?\bofd\b", re.I | re.S), 0.6),
         ],
     },
 }
 
 
+def _is_valid_awb(token: str) -> bool:
+    """Reject block-listed words and tokens without at least one digit
+    (real AWBs always contain digits; pure-alpha tokens like SHIPMENT slip
+    through the outer regex otherwise).
+    """
+    if not token:
+        return False
+    up = token.upper()
+    if up in _AWB_BLOCKLIST:
+        return False
+    return any(ch.isdigit() for ch in up)
+
+
 def extract_awb(text: str) -> Optional[str]:
-    """Return the first AWB-looking token in `text`."""
+    """Return the first AWB-looking token in `text` (upper-cased), or None.
+
+    Order:
+      1. Explicit "AWB: <token>" wins.
+      2. Otherwise the first bare AWB-shaped token that passes validation.
+    """
     if not text:
         return None
-    for pat in _AWB_PATTERNS:
-        m = pat.search(text)
-        if m:
-            return m.group(1).upper()
+    m = _AWB_LABELLED.search(text)
+    if m and _is_valid_awb(m.group(1)):
+        return m.group(1).upper()
+    for m in AWB_REGEX.finditer(text):
+        token = m.group(1)
+        if _is_valid_awb(token):
+            return token.upper()
     return None
 
 
