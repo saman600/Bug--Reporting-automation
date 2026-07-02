@@ -1,0 +1,90 @@
+{
+  "theme": "Dark",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "typography": {
+    "headings": {
+      "family": "Chivo",
+      "style": "clean, modern, authoritative",
+      "weight_usage": "font-medium to font-bold",
+      "tracking": "tracking-tight"
+    },
+    "body": {
+      "family": "IBM Plex Sans",
+      "weight_usage": "font-normal",
+      "tracking": "tracking-normal"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "usage": "Technical IDs, AWB codes, Timestamps, System Logs"
+    },
+    "scale_rules": {
+      "h1": "text-2xl sm:text-3xl lg:text-4xl",
+      "h2": "text-xl sm:text-2xl",
+      "h3": "text-lg sm:text-xl",
+      "body": "text-sm",
+      "small": "text-xs"
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#0A0A0A",
+      "surface": "#121212",
+      "surface_hover": "#1A1A1A",
+      "surface_elevated": "#1A1A1A"
+    },
+    "borders": {
+      "default": "#262626",
+      "hover": "#404040"
+    },
+    "text": {
+      "primary": "#FAFAFA",
+      "secondary": "#A3A3A3",
+      "tertiary": "#737373"
+    },
+    "accents": {
+      "brand": "#FAFAFA",
+      "brand_hover": "#D4D4D4"
+    },
+    "status": {
+      "connected": "#10B981",
+      "connected_bg": "rgba(16, 185, 129, 0.1)",
+      "demo": "#F59E0B",
+      "demo_bg": "rgba(245, 158, 11, 0.1)",
+      "error": "#EF4444",
+      "error_bg": "rgba(239, 68, 68, 0.1)"
+    }
+  },
+  "layout": {
+    "strategy": "The 'Control Room' Grid",
+    "gaps": "gap-4 md:gap-6",
+    "container_padding": "p-6 md:p-8",
+    "alignment": "Left-aligned data, dense and compact spacing.",
+    "surfaces": "Grid Borders (The 'Technical' Look): flat backgrounds, 1px subtle borders (border-[#262626]), max 4px border radius. Remove drop shadows."
+  },
+  "components": {
+    "buttons": "Flat, 1px border, high contrast. Primary buttons use stark white background with black text. Secondary buttons use transparent bg with 1px border. No heavy shadows.",
+    "cards": "Cardless aesthetic. Flat with 1px border (#262626), bg-[#121212]. Padding p-4 to p-6.",
+    "badges": "Used for statuses. Tiny, uppercase tracking-[0.05em], mono font, dim background with colored dot or text.",
+    "tables": "Dense rows, 1px bottom border for rows, mono font for data IDs, hover state bg-[#1A1A1A].",
+    "navigation": "Minimalist top nav or sidebar. Sticky header with glassmorphism (backdrop-blur-xl bg-[#0A0A0A]/70).",
+    "slack_mock_ui": "Simulate Slack UI inside a panel. Background #1A1D21, text #D1D2D3, distinct from the rest of the dashboard to look like Slack."
+  },
+  "animations": {
+    "hover": "Subtle background shifts, border color brightening. Avoid bouncy scales.",
+    "transitions": "transition-colors duration-200 ease-in-out"
+  },
+  "icons_and_media": {
+    "icons_library": "lucide-react",
+    "images": [
+      {
+        "category": "background",
+        "description": "Abstract dark background",
+        "url": "https://images.unsplash.com/photo-1761335824267-7d2f86fb76ed"
+      }
+    ]
+  },
+  "testing": {
+    "data_testid_rules": "All interactive elements (buttons, links, form inputs) and key informational elements MUST have a data-testid attribute in kebab-case."
+  },
+  "instructions_to_main_agent": "Implement a dense, professional, dark-mode-only dashboard resembling Vercel/Linear styling. Avoid all card drop-shadows; rely entirely on 1px borders (#262626) and background color shifts for hierarchy. Status badges are critical: Use exact status colors and backgrounds provided for Slack, Metabase, and API statuses. Apply IBM Plex Mono to AWB IDs, Timestamps, and Slack workflow logs to enforce the technical tooling aesthetic. Add data-testid to every interactive component. Create a specific visual component for the Slack Mock UI with accurate Slack dark mode colors (#1A1D21 bg). Base all Shadcn component styling on these guidelines (especially overriding border radii to 4px and removing shadows)."
+}
