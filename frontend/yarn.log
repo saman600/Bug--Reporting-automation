@@ -1,0 +1,803 @@
+yarn install v1.22.22
+verbose 0.175145042 Checking for configuration file "/Users/samansiddiqui/Desktop/bug-reporting-automation/frontend/.npmrc".
+verbose 0.17525825 Checking for configuration file "/Users/samansiddiqui/.npmrc".
+verbose 0.175298959 Checking for configuration file "/Users/samansiddiqui/.nvm/versions/node/v20.20.2/etc/npmrc".
+verbose 0.175334959 Checking for configuration file "/Users/samansiddiqui/Desktop/bug-reporting-automation/frontend/.npmrc".
+verbose 0.17542875 Checking for configuration file "/Users/samansiddiqui/Desktop/bug-reporting-automation/.npmrc".
+verbose 0.175459959 Checking for configuration file "/Users/samansiddiqui/Desktop/.npmrc".
+verbose 0.175488167 Checking for configuration file "/Users/samansiddiqui/.npmrc".
+verbose 0.175524584 Checking for configuration file "/Users/.npmrc".
+verbose 0.175775667 Checking for configuration file "/Users/samansiddiqui/Desktop/bug-reporting-automation/frontend/.yarnrc".
+verbose 0.175818917 Checking for configuration file "/Users/samansiddiqui/.yarnrc".
+verbose 0.175916959 Found configuration file "/Users/samansiddiqui/.yarnrc".
+verbose 0.176376209 Checking for configuration file "/Users/samansiddiqui/.nvm/versions/node/v20.20.2/etc/yarnrc".
+verbose 0.176426584 Checking for configuration file "/Users/samansiddiqui/Desktop/bug-reporting-automation/frontend/.yarnrc".
+verbose 0.176470917 Checking for configuration file "/Users/samansiddiqui/Desktop/bug-reporting-automation/.yarnrc".
+verbose 0.176587125 Checking for configuration file "/Users/samansiddiqui/Desktop/.yarnrc".
+verbose 0.176621292 Checking for configuration file "/Users/samansiddiqui/.yarnrc".
+verbose 0.176760625 Found configuration file "/Users/samansiddiqui/.yarnrc".
+verbose 0.176972375 Checking for configuration file "/Users/.yarnrc".
+verbose 0.183572875 current time: 2026-06-28T18:00:39.755Z
+info No lockfile found.
+[1/4] Resolving packages...
+verbose 0.205058834 Performing "GET" request to "https://registry.npmjs.org/react-router".
+verbose 0.516101209 Request "https://registry.npmjs.org/react-router" finished with status code 200.
+verbose 0.5192975 Performing "GET" request to "https://registry.npmjs.org/cookie".
+verbose 0.519539792 Performing "GET" request to "https://registry.npmjs.org/set-cookie-parser".
+verbose 0.561417084 Request "https://registry.npmjs.org/cookie" finished with status code 200.
+verbose 0.832152375 Request "https://registry.npmjs.org/set-cookie-parser" finished with status code 200.
+verbose 0.83313775 Performing "GET" request to "https://registry.npmjs.org/node-forge".
+verbose 0.878259125 Request "https://registry.npmjs.org/node-forge" finished with status code 200.
+verbose 0.879154875 Performing "GET" request to "https://registry.npmjs.org/fast-uri".
+verbose 1.140471125 Request "https://registry.npmjs.org/fast-uri" finished with status code 200.
+verbose 1.142278417 Performing "GET" request to "https://registry.npmjs.org/flatted".
+verbose 1.189095042 Request "https://registry.npmjs.org/flatted" finished with status code 200.
+verbose 1.190455834 Performing "GET" request to "https://registry.npmjs.org/qs".
+verbose 1.237435959 Request "https://registry.npmjs.org/qs" finished with status code 200.
+verbose 1.238882209 Performing "GET" request to "https://registry.npmjs.org/side-channel".
+verbose 1.502024084 Request "https://registry.npmjs.org/side-channel" finished with status code 200.
+verbose 1.502954375 Performing "GET" request to "https://registry.npmjs.org/es-errors".
+verbose 1.503509209 Performing "GET" request to "https://registry.npmjs.org/object-inspect".
+verbose 1.503771625 Performing "GET" request to "https://registry.npmjs.org/side-channel-list".
+verbose 1.504095834 Performing "GET" request to "https://registry.npmjs.org/side-channel-map".
+verbose 1.504309709 Performing "GET" request to "https://registry.npmjs.org/side-channel-weakmap".
+verbose 1.541796 Request "https://registry.npmjs.org/es-errors" finished with status code 200.
+verbose 1.549539209 Request "https://registry.npmjs.org/object-inspect" finished with status code 200.
+verbose 1.600479584 Request "https://registry.npmjs.org/side-channel-weakmap" finished with status code 200.
+verbose 1.606555459 Performing "GET" request to "https://registry.npmjs.org/call-bound".
+verbose 1.609258875 Performing "GET" request to "https://registry.npmjs.org/get-intrinsic".
+verbose 1.61780675 Request "https://registry.npmjs.org/side-channel-list" finished with status code 200.
+verbose 1.663303167 Request "https://registry.npmjs.org/get-intrinsic" finished with status code 200.
+verbose 1.665598459 Performing "GET" request to "https://registry.npmjs.org/gopd".
+verbose 1.665825459 Performing "GET" request to "https://registry.npmjs.org/hasown".
+verbose 1.66651275 Performing "GET" request to "https://registry.npmjs.org/get-proto".
+verbose 1.66708325 Performing "GET" request to "https://registry.npmjs.org/has-symbols".
+verbose 1.667908709 Performing "GET" request to "https://registry.npmjs.org/function-bind".
+verbose 1.668283 Performing "GET" request to "https://registry.npmjs.org/es-object-atoms".
+verbose 1.711167542 Request "https://registry.npmjs.org/get-proto" finished with status code 200.
+verbose 1.71139075 Performing "GET" request to "https://registry.npmjs.org/math-intrinsics".
+verbose 1.71243225 Request "https://registry.npmjs.org/hasown" finished with status code 200.
+verbose 1.712548792 Performing "GET" request to "https://registry.npmjs.org/es-define-property".
+verbose 1.717727042 Request "https://registry.npmjs.org/gopd" finished with status code 200.
+verbose 1.717829125 Performing "GET" request to "https://registry.npmjs.org/call-bind-apply-helpers".
+verbose 1.7508355 Request "https://registry.npmjs.org/math-intrinsics" finished with status code 200.
+verbose 1.751000917 Performing "GET" request to "https://registry.npmjs.org/dunder-proto".
+verbose 1.752419667 Request "https://registry.npmjs.org/es-define-property" finished with status code 200.
+verbose 1.761061709 Request "https://registry.npmjs.org/call-bind-apply-helpers" finished with status code 200.
+verbose 1.770644209 Request "https://registry.npmjs.org/function-bind" finished with status code 200.
+verbose 1.7720185 Request "https://registry.npmjs.org/has-symbols" finished with status code 200.
+verbose 1.778333667 Request "https://registry.npmjs.org/es-object-atoms" finished with status code 200.
+verbose 1.800336375 Request "https://registry.npmjs.org/dunder-proto" finished with status code 200.
+verbose 1.868921084 Request "https://registry.npmjs.org/side-channel-map" finished with status code 200.
+verbose 1.870702917 Request "https://registry.npmjs.org/call-bound" finished with status code 200.
+verbose 1.871609959 Performing "GET" request to "https://registry.npmjs.org/diff".
+verbose 2.131192792 Request "https://registry.npmjs.org/diff" finished with status code 200.
+verbose 2.132097125 Performing "GET" request to "https://registry.npmjs.org/follow-redirects".
+verbose 2.176724334 Request "https://registry.npmjs.org/follow-redirects" finished with status code 200.
+verbose 2.177468375 Performing "GET" request to "https://registry.npmjs.org/path-to-regexp".
+verbose 2.222996292 Request "https://registry.npmjs.org/path-to-regexp" finished with status code 200.
+verbose 2.223732959 Performing "GET" request to "https://registry.npmjs.org/rollup".
+verbose 2.486023209 Request "https://registry.npmjs.org/rollup" finished with status code 200.
+verbose 2.487989042 Performing "GET" request to "https://registry.npmjs.org/fsevents".
+verbose 2.570729459 Request "https://registry.npmjs.org/fsevents" finished with status code 200.
+verbose 2.571399667 Performing "GET" request to "https://registry.npmjs.org/underscore".
+verbose 2.842496167 Request "https://registry.npmjs.org/underscore" finished with status code 200.
+verbose 2.843560834 Performing "GET" request to "https://registry.npmjs.org/@babel%2fplugin-transform-modules-systemjs".
+verbose 2.922358959 Request "https://registry.npmjs.org/@babel%2fplugin-transform-modules-systemjs" finished with status code 200.
+verbose 2.923097292 Performing "GET" request to "https://registry.npmjs.org/@babel%2ftraverse".
+verbose 2.923277042 Performing "GET" request to "https://registry.npmjs.org/@babel%2fhelper-plugin-utils".
+verbose 2.923440417 Performing "GET" request to "https://registry.npmjs.org/@babel%2fhelper-module-transforms".
+verbose 2.923597917 Performing "GET" request to "https://registry.npmjs.org/@babel%2fhelper-validator-identifier".
+verbose 3.0077265 Request "https://registry.npmjs.org/@babel%2fhelper-validator-identifier" finished with status code 200.
+verbose 3.011242209 Request "https://registry.npmjs.org/@babel%2fhelper-module-transforms" finished with status code 200.
+verbose 3.012157084 Performing "GET" request to "https://registry.npmjs.org/@babel%2fhelper-module-imports".
+verbose 3.071515334 Request "https://registry.npmjs.org/@babel%2fhelper-plugin-utils" finished with status code 200.
+verbose 3.116086167 Request "https://registry.npmjs.org/@babel%2fhelper-module-imports" finished with status code 200.
+verbose 3.11711875 Performing "GET" request to "https://registry.npmjs.org/@babel%2ftypes".
+verbose 3.450232042 Request "https://registry.npmjs.org/@babel%2ftraverse" finished with status code 200.
+verbose 3.453763792 Performing "GET" request to "https://registry.npmjs.org/debug".
+verbose 3.454138375 Performing "GET" request to "https://registry.npmjs.org/@babel%2fparser".
+verbose 3.454302334 Performing "GET" request to "https://registry.npmjs.org/@babel%2ftemplate".
+verbose 3.454515875 Performing "GET" request to "https://registry.npmjs.org/@babel%2fgenerator".
+verbose 3.454670792 Performing "GET" request to "https://registry.npmjs.org/@babel%2fcode-frame".
+verbose 3.45487025 Performing "GET" request to "https://registry.npmjs.org/@babel%2fhelper-globals".
+verbose 3.606317375 Request "https://registry.npmjs.org/@babel%2fcode-frame" finished with status code 200.
+verbose 3.607362792 Performing "GET" request to "https://registry.npmjs.org/js-tokens".
+verbose 3.607584417 Performing "GET" request to "https://registry.npmjs.org/picocolors".
+verbose 3.650064 Request "https://registry.npmjs.org/@babel%2fparser" finished with status code 200.
+verbose 3.693758084 Request "https://registry.npmjs.org/js-tokens" finished with status code 200.
+verbose 3.696603209 Request "https://registry.npmjs.org/picocolors" finished with status code 200.
+verbose 3.736101417 Request "https://registry.npmjs.org/debug" finished with status code 200.
+verbose 3.738654 Performing "GET" request to "https://registry.npmjs.org/ms".
+verbose 3.748349 Request "https://registry.npmjs.org/@babel%2ftemplate" finished with status code 200.
+verbose 3.782045792 Request "https://registry.npmjs.org/ms" finished with status code 200.
+verbose 3.784000625 Request "https://registry.npmjs.org/@babel%2fgenerator" finished with status code 200.
+verbose 3.785070584 Performing "GET" request to "https://registry.npmjs.org/jsesc".
+verbose 3.785881959 Performing "GET" request to "https://registry.npmjs.org/@jridgewell%2fgen-mapping".
+verbose 3.786161667 Performing "GET" request to "https://registry.npmjs.org/@jridgewell%2ftrace-mapping".
+verbose 3.830484292 Request "https://registry.npmjs.org/@babel%2fhelper-globals" finished with status code 200.
+verbose 3.847217917 Request "https://registry.npmjs.org/@babel%2ftypes" finished with status code 200.
+verbose 3.848654667 Performing "GET" request to "https://registry.npmjs.org/@babel%2fhelper-string-parser".
+verbose 3.850178584 Request "https://registry.npmjs.org/@jridgewell%2ftrace-mapping" finished with status code 200.
+verbose 3.850590459 Performing "GET" request to "https://registry.npmjs.org/@jridgewell%2fresolve-uri".
+verbose 3.850762959 Performing "GET" request to "https://registry.npmjs.org/@jridgewell%2fsourcemap-codec".
+verbose 3.895034667 Request "https://registry.npmjs.org/@babel%2fhelper-string-parser" finished with status code 200.
+verbose 3.90621875 Request "https://registry.npmjs.org/@jridgewell%2fresolve-uri" finished with status code 200.
+verbose 3.907816292 Request "https://registry.npmjs.org/@jridgewell%2fsourcemap-codec" finished with status code 200.
+verbose 4.057671667 Request "https://registry.npmjs.org/@jridgewell%2fgen-mapping" finished with status code 200.
+verbose 4.06361775 Request "https://registry.npmjs.org/jsesc" finished with status code 200.
+verbose 4.0641455 Performing "GET" request to "https://registry.npmjs.org/@eslint%2fplugin-kit".
+verbose 4.312266334 Request "https://registry.npmjs.org/@eslint%2fplugin-kit" finished with status code 200.
+verbose 4.312776584 Performing "GET" request to "https://registry.npmjs.org/levn".
+verbose 4.312962834 Performing "GET" request to "https://registry.npmjs.org/@eslint%2fcore".
+verbose 4.359308042 Request "https://registry.npmjs.org/levn" finished with status code 200.
+verbose 4.3596815 Performing "GET" request to "https://registry.npmjs.org/prelude-ls".
+verbose 4.359806959 Performing "GET" request to "https://registry.npmjs.org/type-check".
+verbose 4.36228725 Request "https://registry.npmjs.org/@eslint%2fcore" finished with status code 200.
+verbose 4.36253725 Performing "GET" request to "https://registry.npmjs.org/@types%2fjson-schema".
+verbose 4.403742542 Request "https://registry.npmjs.org/type-check" finished with status code 200.
+verbose 4.406106334 Request "https://registry.npmjs.org/prelude-ls" finished with status code 200.
+verbose 4.635858459 Request "https://registry.npmjs.org/@types%2fjson-schema" finished with status code 200.
+verbose 4.63774075 Performing "GET" request to "https://registry.npmjs.org/shell-quote".
+verbose 4.679496292 Request "https://registry.npmjs.org/shell-quote" finished with status code 200.
+verbose 4.681260959 Performing "GET" request to "https://registry.npmjs.org/jsonpath".
+verbose 4.937371959 Request "https://registry.npmjs.org/jsonpath" finished with status code 200.
+warning Resolution field "underscore@1.13.8" is incompatible with requested version "underscore@1.13.6"
+verbose 4.938891375 Performing "GET" request to "https://registry.npmjs.org/esprima".
+verbose 4.939043792 Performing "GET" request to "https://registry.npmjs.org/static-eval".
+verbose 4.979068959 Request "https://registry.npmjs.org/esprima" finished with status code 200.
+verbose 5.211571542 Request "https://registry.npmjs.org/static-eval" finished with status code 200.
+verbose 5.212182709 Performing "GET" request to "https://registry.npmjs.org/escodegen".
+verbose 5.257471875 Request "https://registry.npmjs.org/escodegen" finished with status code 200.
+verbose 5.258081 Performing "GET" request to "https://registry.npmjs.org/estraverse".
+verbose 5.258253125 Performing "GET" request to "https://registry.npmjs.org/esutils".
+verbose 5.258465792 Performing "GET" request to "https://registry.npmjs.org/source-map".
+verbose 5.299178334 Request "https://registry.npmjs.org/esutils" finished with status code 200.
+verbose 5.301461 Request "https://registry.npmjs.org/estraverse" finished with status code 200.
+verbose 5.302963542 Request "https://registry.npmjs.org/source-map" finished with status code 200.
+verbose 5.30328625 Performing "GET" request to "https://registry.npmjs.org/nth-check".
+verbose 5.345451042 Request "https://registry.npmjs.org/nth-check" finished with status code 200.
+verbose 5.346060125 Performing "GET" request to "https://registry.npmjs.org/boolbase".
+verbose 5.385997334 Request "https://registry.npmjs.org/boolbase" finished with status code 200.
+verbose 5.386387542 Performing "GET" request to "https://registry.npmjs.org/serialize-javascript".
+verbose 5.428059875 Request "https://registry.npmjs.org/serialize-javascript" finished with status code 200.
+verbose 5.428432209 Performing "GET" request to "https://registry.npmjs.org/uuid".
+verbose 5.473211375 Request "https://registry.npmjs.org/uuid" finished with status code 200.
+verbose 5.47370325 Performing "GET" request to "https://registry.npmjs.org/@tootallnate%2fonce".
+verbose 5.531603667 Request "https://registry.npmjs.org/@tootallnate%2fonce" finished with status code 200.
+verbose 5.532070959 Performing "GET" request to "https://registry.npmjs.org/webpack-dev-server".
+verbose 5.596152375 Request "https://registry.npmjs.org/webpack-dev-server" finished with status code 200.
+verbose 5.59747925 Performing "GET" request to "https://registry.npmjs.org/open".
+verbose 5.597599834 Performing "GET" request to "https://registry.npmjs.org/spdy".
+verbose 5.597693125 Performing "GET" request to "https://registry.npmjs.org/sockjs".
+verbose 5.597776625 Performing "GET" request to "https://registry.npmjs.org/express".
+verbose 5.5978535 Performing "GET" request to "https://registry.npmjs.org/p-retry".
+verbose 5.597928709 Performing "GET" request to "https://registry.npmjs.org/chokidar".
+verbose 5.598012584 Performing "GET" request to "https://registry.npmjs.org/@types%2fws".
+verbose 5.598087334 Performing "GET" request to "https://registry.npmjs.org/colorette".
+verbose 5.636963042 Request "https://registry.npmjs.org/sockjs" finished with status code 200.
+verbose 5.637109834 Performing "GET" request to "https://registry.npmjs.org/ipaddr.js".
+warning Resolution field "uuid@11.1.1" is incompatible with requested version "uuid@^8.3.2"
+verbose 5.647758167 Request "https://registry.npmjs.org/open" finished with status code 200.
+verbose 5.647883 Performing "GET" request to "https://registry.npmjs.org/selfsigned".
+verbose 5.651505709 Request "https://registry.npmjs.org/colorette" finished with status code 200.
+verbose 5.651629292 Performing "GET" request to "https://registry.npmjs.org/compression".
+verbose 5.652614417 Request "https://registry.npmjs.org/chokidar" finished with status code 200.
+verbose 5.652699584 Performing "GET" request to "https://registry.npmjs.org/graceful-fs".
+verbose 5.656541792 Request "https://registry.npmjs.org/spdy" finished with status code 200.
+verbose 5.6567375 Performing "GET" request to "https://registry.npmjs.org/serve-index".
+verbose 5.663586959 Request "https://registry.npmjs.org/express" finished with status code 200.
+verbose 5.6637535 Performing "GET" request to "https://registry.npmjs.org/schema-utils".
+verbose 5.692533417 Request "https://registry.npmjs.org/ipaddr.js" finished with status code 200.
+verbose 5.692682542 Performing "GET" request to "https://registry.npmjs.org/@types%2fsockjs".
+verbose 5.693357125 Request "https://registry.npmjs.org/selfsigned" finished with status code 200.
+verbose 5.693427667 Performing "GET" request to "https://registry.npmjs.org/launch-editor".
+verbose 5.696382334 Request "https://registry.npmjs.org/graceful-fs" finished with status code 200.
+verbose 5.696522459 Performing "GET" request to "https://registry.npmjs.org/@types%2fbonjour".
+verbose 5.700875834 Request "https://registry.npmjs.org/compression" finished with status code 200.
+verbose 5.701033334 Performing "GET" request to "https://registry.npmjs.org/@types%2fexpress".
+verbose 5.704185584 Request "https://registry.npmjs.org/serve-index" finished with status code 200.
+verbose 5.704303084 Performing "GET" request to "https://registry.npmjs.org/bonjour-service".
+verbose 5.71726875 Request "https://registry.npmjs.org/schema-utils" finished with status code 200.
+verbose 5.717426834 Performing "GET" request to "https://registry.npmjs.org/@types%2fserve-index".
+verbose 5.731782125 Request "https://registry.npmjs.org/launch-editor" finished with status code 200.
+verbose 5.731964542 Performing "GET" request to "https://registry.npmjs.org/@types%2fserve-static".
+verbose 5.756111959 Request "https://registry.npmjs.org/@types%2fexpress" finished with status code 200.
+verbose 5.756276209 Performing "GET" request to "https://registry.npmjs.org/ansi-html-community".
+verbose 5.779203834 Request "https://registry.npmjs.org/@types%2fserve-static" finished with status code 200.
+verbose 5.779442667 Performing "GET" request to "https://registry.npmjs.org/http-proxy-middleware".
+verbose 5.828437209 Request "https://registry.npmjs.org/http-proxy-middleware" finished with status code 200.
+verbose 5.828605875 Performing "GET" request to "https://registry.npmjs.org/webpack-dev-middleware".
+verbose 5.861290542 Request "https://registry.npmjs.org/p-retry" finished with status code 200.
+verbose 5.861421167 Performing "GET" request to "https://registry.npmjs.org/connect-history-api-fallback".
+verbose 5.875672917 Request "https://registry.npmjs.org/webpack-dev-middleware" finished with status code 200.
+verbose 5.875900042 Performing "GET" request to "https://registry.npmjs.org/@types%2fexpress-serve-static-core".
+verbose 5.903994417 Request "https://registry.npmjs.org/connect-history-api-fallback" finished with status code 200.
+verbose 5.90414575 Performing "GET" request to "https://registry.npmjs.org/@types%2fconnect-history-api-fallback".
+verbose 5.933646625 Request "https://registry.npmjs.org/@types%2fexpress-serve-static-core" finished with status code 200.
+verbose 5.933843084 Performing "GET" request to "https://registry.npmjs.org/faye-websocket".
+verbose 5.957911209 Request "https://registry.npmjs.org/@types%2fbonjour" finished with status code 200.
+verbose 5.958097167 Performing "GET" request to "https://registry.npmjs.org/websocket-driver".
+verbose 5.966988459 Request "https://registry.npmjs.org/@types%2fsockjs" finished with status code 200.
+verbose 5.967119834 Performing "GET" request to "https://registry.npmjs.org/wsl-utils".
+verbose 5.967915167 Request "https://registry.npmjs.org/bonjour-service" finished with status code 200.
+verbose 5.968024959 Performing "GET" request to "https://registry.npmjs.org/default-browser".
+verbose 5.995003459 Request "https://registry.npmjs.org/@types%2fserve-index" finished with status code 200.
+verbose 5.995176959 Performing "GET" request to "https://registry.npmjs.org/define-lazy-prop".
+verbose 6.010982334 Request "https://registry.npmjs.org/default-browser" finished with status code 200.
+verbose 6.01135125 Performing "GET" request to "https://registry.npmjs.org/is-inside-container".
+verbose 6.028162375 Request "https://registry.npmjs.org/ansi-html-community" finished with status code 200.
+verbose 6.028346959 Performing "GET" request to "https://registry.npmjs.org/braces".
+verbose 6.044906334 Request "https://registry.npmjs.org/define-lazy-prop" finished with status code 200.
+verbose 6.0450975 Performing "GET" request to "https://registry.npmjs.org/is-glob".
+verbose 6.0754125 Request "https://registry.npmjs.org/braces" finished with status code 200.
+verbose 6.075601 Performing "GET" request to "https://registry.npmjs.org/anymatch".
+verbose 6.094156125 Request "https://registry.npmjs.org/@types%2fws" finished with status code 200.
+verbose 6.094343084 Performing "GET" request to "https://registry.npmjs.org/readdirp".
+verbose 6.095448709 Request "https://registry.npmjs.org/is-glob" finished with status code 200.
+verbose 6.095599292 Performing "GET" request to "https://registry.npmjs.org/glob-parent".
+verbose 6.118571792 Request "https://registry.npmjs.org/anymatch" finished with status code 200.
+verbose 6.118744042 Performing "GET" request to "https://registry.npmjs.org/is-binary-path".
+verbose 6.137688042 Request "https://registry.npmjs.org/glob-parent" finished with status code 200.
+verbose 6.1378235 Performing "GET" request to "https://registry.npmjs.org/normalize-path".
+verbose 6.140167084 Request "https://registry.npmjs.org/readdirp" finished with status code 200.
+verbose 6.140275917 Performing "GET" request to "https://registry.npmjs.org/handle-thing".
+verbose 6.1629455 Request "https://registry.npmjs.org/is-binary-path" finished with status code 200.
+verbose 6.163140834 Performing "GET" request to "https://registry.npmjs.org/http-deceiver".
+verbose 6.1751225 Request "https://registry.npmjs.org/normalize-path" finished with status code 200.
+verbose 6.175270084 Performing "GET" request to "https://registry.npmjs.org/select-hose".
+verbose 6.194247875 Request "https://registry.npmjs.org/faye-websocket" finished with status code 200.
+verbose 6.194370292 Performing "GET" request to "https://registry.npmjs.org/spdy-transport".
+verbose 6.214246917 Request "https://registry.npmjs.org/websocket-driver" finished with status code 200.
+verbose 6.214456334 Performing "GET" request to "https://registry.npmjs.org/depd".
+verbose 6.228167667 Request "https://registry.npmjs.org/wsl-utils" finished with status code 200.
+verbose 6.228373459 Performing "GET" request to "https://registry.npmjs.org/etag".
+verbose 6.25529425 Request "https://registry.npmjs.org/depd" finished with status code 200.
+verbose 6.255560875 Performing "GET" request to "https://registry.npmjs.org/send".
+verbose 6.273651875 Request "https://registry.npmjs.org/is-inside-container" finished with status code 200.
+verbose 6.273783375 Performing "GET" request to "https://registry.npmjs.org/vary".
+verbose 6.283975417 Request "https://registry.npmjs.org/etag" finished with status code 200.
+verbose 6.284094209 Performing "GET" request to "https://registry.npmjs.org/fresh".
+verbose 6.295623542 Request "https://registry.npmjs.org/send" finished with status code 200.
+verbose 6.295769959 Performing "GET" request to "https://registry.npmjs.org/accepts".
+verbose 6.3156715 Request "https://registry.npmjs.org/vary" finished with status code 200.
+verbose 6.31581725 Performing "GET" request to "https://registry.npmjs.org/methods".
+verbose 6.327722417 Request "https://registry.npmjs.org/fresh" finished with status code 200.
+verbose 6.327894417 Performing "GET" request to "https://registry.npmjs.org/type-is".
+verbose 6.336348 Request "https://registry.npmjs.org/accepts" finished with status code 200.
+verbose 6.336474334 Performing "GET" request to "https://registry.npmjs.org/parseurl".
+verbose 6.358292209 Request "https://registry.npmjs.org/methods" finished with status code 200.
+verbose 6.358426417 Performing "GET" request to "https://registry.npmjs.org/statuses".
+verbose 6.37069375 Request "https://registry.npmjs.org/type-is" finished with status code 200.
+verbose 6.370824209 Performing "GET" request to "https://registry.npmjs.org/encodeurl".
+verbose 6.374407667 Request "https://registry.npmjs.org/parseurl" finished with status code 200.
+verbose 6.374497459 Performing "GET" request to "https://registry.npmjs.org/proxy-addr".
+verbose 6.377987667 Request "https://registry.npmjs.org/@types%2fconnect-history-api-fallback" finished with status code 200.
+verbose 6.378108625 Performing "GET" request to "https://registry.npmjs.org/body-parser".
+verbose 6.402972959 Request "https://registry.npmjs.org/handle-thing" finished with status code 200.
+verbose 6.403102084 Performing "GET" request to "https://registry.npmjs.org/escape-html".
+verbose 6.404153459 Request "https://registry.npmjs.org/statuses" finished with status code 200.
+verbose 6.404242667 Performing "GET" request to "https://registry.npmjs.org/http-errors".
+verbose 6.4107805 Request "https://registry.npmjs.org/proxy-addr" finished with status code 200.
+verbose 6.411145375 Performing "GET" request to "https://registry.npmjs.org/on-finished".
+verbose 6.412935667 Request "https://registry.npmjs.org/encodeurl" finished with status code 200.
+verbose 6.413008875 Performing "GET" request to "https://registry.npmjs.org/safe-buffer".
+verbose 6.417630667 Request "https://registry.npmjs.org/body-parser" finished with status code 200.
+verbose 6.417737375 Performing "GET" request to "https://registry.npmjs.org/utils-merge".
+verbose 6.42496975 Request "https://registry.npmjs.org/select-hose" finished with status code 200.
+verbose 6.425084959 Performing "GET" request to "https://registry.npmjs.org/content-type".
+verbose 6.426901834 Request "https://registry.npmjs.org/http-deceiver" finished with status code 200.
+verbose 6.426995125 Performing "GET" request to "https://registry.npmjs.org/finalhandler".
+verbose 6.448210167 Request "https://registry.npmjs.org/on-finished" finished with status code 200.
+verbose 6.448313 Performing "GET" request to "https://registry.npmjs.org/range-parser".
+verbose 6.449111542 Request "https://registry.npmjs.org/http-errors" finished with status code 200.
+verbose 6.44920375 Performing "GET" request to "https://registry.npmjs.org/serve-static".
+verbose 6.453899875 Request "https://registry.npmjs.org/safe-buffer" finished with status code 200.
+verbose 6.45399875 Performing "GET" request to "https://registry.npmjs.org/array-flatten".
+verbose 6.454723042 Request "https://registry.npmjs.org/spdy-transport" finished with status code 200.
+verbose 6.454857167 Performing "GET" request to "https://registry.npmjs.org/setprototypeof".
+verbose 6.456314667 Request "https://registry.npmjs.org/utils-merge" finished with status code 200.
+verbose 6.456425167 Performing "GET" request to "https://registry.npmjs.org/cookie-signature".
+verbose 6.46132875 Request "https://registry.npmjs.org/content-type" finished with status code 200.
+verbose 6.4614635 Performing "GET" request to "https://registry.npmjs.org/merge-descriptors".
+verbose 6.470003709 Request "https://registry.npmjs.org/finalhandler" finished with status code 200.
+verbose 6.4701215 Performing "GET" request to "https://registry.npmjs.org/content-disposition".
+verbose 6.484715709 Request "https://registry.npmjs.org/range-parser" finished with status code 200.
+verbose 6.484836625 Performing "GET" request to "https://registry.npmjs.org/@peculiar%2fx509".
+verbose 6.493063917 Request "https://registry.npmjs.org/setprototypeof" finished with status code 200.
+verbose 6.493191417 Performing "GET" request to "https://registry.npmjs.org/pkijs".
+verbose 6.495206334 Request "https://registry.npmjs.org/cookie-signature" finished with status code 200.
+verbose 6.495301834 Performing "GET" request to "https://registry.npmjs.org/bytes".
+verbose 6.495683417 Request "https://registry.npmjs.org/array-flatten" finished with status code 200.
+verbose 6.495769 Performing "GET" request to "https://registry.npmjs.org/negotiator".
+verbose 6.499471417 Request "https://registry.npmjs.org/merge-descriptors" finished with status code 200.
+verbose 6.499559167 Performing "GET" request to "https://registry.npmjs.org/on-headers".
+verbose 6.50016475 Request "https://registry.npmjs.org/serve-static" finished with status code 200.
+verbose 6.500254167 Performing "GET" request to "https://registry.npmjs.org/compressible".
+verbose 6.51364875 Request "https://registry.npmjs.org/content-disposition" finished with status code 200.
+verbose 6.513767584 Performing "GET" request to "https://registry.npmjs.org/batch".
+verbose 6.537501542 Request "https://registry.npmjs.org/bytes" finished with status code 200.
+verbose 6.537618084 Performing "GET" request to "https://registry.npmjs.org/mime-types".
+verbose 6.538156292 Request "https://registry.npmjs.org/negotiator" finished with status code 200.
+verbose 6.538255459 Performing "GET" request to "https://registry.npmjs.org/ajv".
+verbose 6.539353959 Request "https://registry.npmjs.org/compressible" finished with status code 200.
+verbose 6.539506042 Performing "GET" request to "https://registry.npmjs.org/ajv-formats".
+verbose 6.545535292 Request "https://registry.npmjs.org/on-headers" finished with status code 200.
+verbose 6.545658667 Performing "GET" request to "https://registry.npmjs.org/ajv-keywords".
+verbose 6.557758834 Request "https://registry.npmjs.org/batch" finished with status code 200.
+verbose 6.557887292 Performing "GET" request to "https://registry.npmjs.org/@types%2fqs".
+verbose 6.581870917 Request "https://registry.npmjs.org/ajv-formats" finished with status code 200.
+verbose 6.582020834 Performing "GET" request to "https://registry.npmjs.org/@types%2fbody-parser".
+verbose 6.583940375 Request "https://registry.npmjs.org/mime-types" finished with status code 200.
+verbose 6.584131209 Performing "GET" request to "https://registry.npmjs.org/@types%2fnode".
+verbose 6.591882167 Request "https://registry.npmjs.org/ajv-keywords" finished with status code 200.
+verbose 6.592040292 Performing "GET" request to "https://registry.npmjs.org/@types%2fsend".
+verbose 6.616436209 Request "https://registry.npmjs.org/ajv" finished with status code 200.
+verbose 6.616623917 Performing "GET" request to "https://registry.npmjs.org/@types%2fhttp-errors".
+verbose 6.642612459 Request "https://registry.npmjs.org/@types%2fsend" finished with status code 200.
+verbose 6.642777 Performing "GET" request to "https://registry.npmjs.org/http-proxy".
+verbose 6.663977334 Request "https://registry.npmjs.org/escape-html" finished with status code 200.
+verbose 6.664114334 Performing "GET" request to "https://registry.npmjs.org/micromatch".
+verbose 6.710569042 Request "https://registry.npmjs.org/micromatch" finished with status code 200.
+verbose 6.710829959 Performing "GET" request to "https://registry.npmjs.org/is-plain-obj".
+verbose 6.784164459 Request "https://registry.npmjs.org/@types%2fnode" finished with status code 200.
+verbose 6.784381792 Performing "GET" request to "https://registry.npmjs.org/@types%2fhttp-proxy".
+verbose 6.806977917 Request "https://registry.npmjs.org/pkijs" finished with status code 200.
+verbose 6.807122542 Performing "GET" request to "https://registry.npmjs.org/retry".
+verbose 6.827960125 Request "https://registry.npmjs.org/@types%2fqs" finished with status code 200.
+verbose 6.828229209 Performing "GET" request to "https://registry.npmjs.org/@types%2fretry".
+verbose 6.845700334 Request "https://registry.npmjs.org/retry" finished with status code 200.
+verbose 6.845867667 Performing "GET" request to "https://registry.npmjs.org/is-network-error".
+verbose 6.851381459 Request "https://registry.npmjs.org/@types%2fbody-parser" finished with status code 200.
+verbose 6.851559917 Performing "GET" request to "https://registry.npmjs.org/memfs".
+verbose 6.884532084 Request "https://registry.npmjs.org/is-network-error" finished with status code 200.
+verbose 6.884688417 Performing "GET" request to "https://registry.npmjs.org/@types%2frange-parser".
+verbose 6.885144459 Request "https://registry.npmjs.org/@types%2fhttp-errors" finished with status code 200.
+verbose 6.885217209 Performing "GET" request to "https://registry.npmjs.org/fast-deep-equal".
+verbose 6.905979917 Request "https://registry.npmjs.org/memfs" finished with status code 200.
+verbose 6.906127834 Performing "GET" request to "https://registry.npmjs.org/multicast-dns".
+verbose 6.911623334 Request "https://registry.npmjs.org/http-proxy" finished with status code 200.
+verbose 6.911768375 Performing "GET" request to "https://registry.npmjs.org/bundle-name".
+verbose 6.922497125 Request "https://registry.npmjs.org/fast-deep-equal" finished with status code 200.
+verbose 6.922654959 Performing "GET" request to "https://registry.npmjs.org/default-browser-id".
+verbose 6.962205 Request "https://registry.npmjs.org/default-browser-id" finished with status code 200.
+verbose 6.962364459 Performing "GET" request to "https://registry.npmjs.org/fill-range".
+verbose 6.980285334 Request "https://registry.npmjs.org/is-plain-obj" finished with status code 200.
+verbose 6.980464042 Performing "GET" request to "https://registry.npmjs.org/is-extglob".
+verbose 7.019626334 Request "https://registry.npmjs.org/is-extglob" finished with status code 200.
+verbose 7.019776292 Performing "GET" request to "https://registry.npmjs.org/binary-extensions".
+verbose 7.0647925 Request "https://registry.npmjs.org/@types%2fhttp-proxy" finished with status code 200.
+verbose 7.065000375 Performing "GET" request to "https://registry.npmjs.org/http-parser-js".
+verbose 7.065922917 Request "https://registry.npmjs.org/binary-extensions" finished with status code 200.
+verbose 7.066021 Performing "GET" request to "https://registry.npmjs.org/websocket-extensions".
+verbose 7.112762209 Request "https://registry.npmjs.org/http-parser-js" finished with status code 200.
+verbose 7.112980209 Performing "GET" request to "https://registry.npmjs.org/is-wsl".
+verbose 7.125263334 Request "https://registry.npmjs.org/@peculiar%2fx509" finished with status code 200.
+verbose 7.125460875 Performing "GET" request to "https://registry.npmjs.org/is-docker".
+verbose 7.156115042 Request "https://registry.npmjs.org/is-wsl" finished with status code 200.
+verbose 7.156286584 Performing "GET" request to "https://registry.npmjs.org/mime".
+verbose 7.162071417 Request "https://registry.npmjs.org/@types%2frange-parser" finished with status code 200.
+verbose 7.162275417 Performing "GET" request to "https://registry.npmjs.org/destroy".
+verbose 7.1668685 Request "https://registry.npmjs.org/is-docker" finished with status code 200.
+verbose 7.167021459 Performing "GET" request to "https://registry.npmjs.org/media-typer".
+verbose 7.173233417 Request "https://registry.npmjs.org/multicast-dns" finished with status code 200.
+verbose 7.173354459 Performing "GET" request to "https://registry.npmjs.org/forwarded".
+verbose 7.174261917 Request "https://registry.npmjs.org/bundle-name" finished with status code 200.
+verbose 7.174334209 Performing "GET" request to "https://registry.npmjs.org/unpipe".
+verbose 7.199689209 Request "https://registry.npmjs.org/destroy" finished with status code 200.
+verbose 7.199827334 Performing "GET" request to "https://registry.npmjs.org/raw-body".
+verbose 7.201762417 Request "https://registry.npmjs.org/mime" finished with status code 200.
+verbose 7.201832167 Performing "GET" request to "https://registry.npmjs.org/iconv-lite".
+verbose 7.205636709 Request "https://registry.npmjs.org/media-typer" finished with status code 200.
+verbose 7.20570775 Performing "GET" request to "https://registry.npmjs.org/ee-first".
+verbose 7.211218292 Request "https://registry.npmjs.org/forwarded" finished with status code 200.
+verbose 7.21135875 Performing "GET" request to "https://registry.npmjs.org/inherits".
+verbose 7.216614709 Request "https://registry.npmjs.org/unpipe" finished with status code 200.
+verbose 7.216755084 Performing "GET" request to "https://registry.npmjs.org/toidentifier".
+verbose 7.235930542 Request "https://registry.npmjs.org/fill-range" finished with status code 200.
+verbose 7.23607825 Performing "GET" request to "https://registry.npmjs.org/detect-node".
+verbose 7.237621709 Request "https://registry.npmjs.org/raw-body" finished with status code 200.
+verbose 7.237704042 Performing "GET" request to "https://registry.npmjs.org/hpack.js".
+verbose 7.243119709 Request "https://registry.npmjs.org/ee-first" finished with status code 200.
+verbose 7.243194375 Performing "GET" request to "https://registry.npmjs.org/obuf".
+verbose 7.249191417 Request "https://registry.npmjs.org/inherits" finished with status code 200.
+verbose 7.249361417 Performing "GET" request to "https://registry.npmjs.org/readable-stream".
+verbose 7.26144575 Request "https://registry.npmjs.org/toidentifier" finished with status code 200.
+verbose 7.261578459 Performing "GET" request to "https://registry.npmjs.org/wbuf".
+verbose 7.277122125 Request "https://registry.npmjs.org/detect-node" finished with status code 200.
+verbose 7.27738825 Performing "GET" request to "https://registry.npmjs.org/mime-db".
+verbose 7.295052709 Request "https://registry.npmjs.org/readable-stream" finished with status code 200.
+verbose 7.29524425 Performing "GET" request to "https://registry.npmjs.org/json-schema-traverse".
+verbose 7.317850625 Request "https://registry.npmjs.org/mime-db" finished with status code 200.
+verbose 7.31802525 Performing "GET" request to "https://registry.npmjs.org/require-from-string".
+verbose 7.33269775 Request "https://registry.npmjs.org/@types%2fretry" finished with status code 200.
+verbose 7.332889459 Performing "GET" request to "https://registry.npmjs.org/@types%2fmime".
+verbose 7.333310334 Request "https://registry.npmjs.org/json-schema-traverse" finished with status code 200.
+verbose 7.333378875 Performing "GET" request to "https://registry.npmjs.org/undici-types".
+verbose 7.344359417 Request "https://registry.npmjs.org/websocket-extensions" finished with status code 200.
+verbose 7.3445105 Performing "GET" request to "https://registry.npmjs.org/@noble%2fhashes".
+verbose 7.381109917 Request "https://registry.npmjs.org/undici-types" finished with status code 200.
+verbose 7.381293 Performing "GET" request to "https://registry.npmjs.org/asn1js".
+verbose 7.402793709 Request "https://registry.npmjs.org/@noble%2fhashes" finished with status code 200.
+verbose 7.402910459 Performing "GET" request to "https://registry.npmjs.org/bytestreamjs".
+verbose 7.467389709 Request "https://registry.npmjs.org/iconv-lite" finished with status code 200.
+verbose 7.467532459 Performing "GET" request to "https://registry.npmjs.org/pvtsutils".
+verbose 7.503837375 Request "https://registry.npmjs.org/hpack.js" finished with status code 200.
+verbose 7.504050459 Performing "GET" request to "https://registry.npmjs.org/pvutils".
+verbose 7.51108875 Request "https://registry.npmjs.org/obuf" finished with status code 200.
+verbose 7.511298459 Performing "GET" request to "https://registry.npmjs.org/tslib".
+verbose 7.519436542 Request "https://registry.npmjs.org/wbuf" finished with status code 200.
+verbose 7.51963125 Performing "GET" request to "https://registry.npmjs.org/@types%2fconnect".
+verbose 7.543923584 Request "https://registry.npmjs.org/pvutils" finished with status code 200.
+verbose 7.544094917 Performing "GET" request to "https://registry.npmjs.org/@jsonjoy.com%2ffs-core".
+verbose 7.55014575 Request "https://registry.npmjs.org/tslib" finished with status code 200.
+verbose 7.5503455 Performing "GET" request to "https://registry.npmjs.org/@jsonjoy.com%2ffs-fsa".
+verbose 7.581888417 Request "https://registry.npmjs.org/require-from-string" finished with status code 200.
+verbose 7.582043584 Performing "GET" request to "https://registry.npmjs.org/@jsonjoy.com%2ffs-node".
+verbose 7.600067084 Request "https://registry.npmjs.org/@types%2fmime" finished with status code 200.
+verbose 7.6002265 Performing "GET" request to "https://registry.npmjs.org/@jsonjoy.com%2ffs-node-builtins".
+verbose 7.661756792 Request "https://registry.npmjs.org/asn1js" finished with status code 200.
+verbose 7.661984625 Performing "GET" request to "https://registry.npmjs.org/@jsonjoy.com%2ffs-node-to-fsa".
+verbose 7.671169417 Request "https://registry.npmjs.org/bytestreamjs" finished with status code 200.
+verbose 7.67136125 Performing "GET" request to "https://registry.npmjs.org/@jsonjoy.com%2ffs-node-utils".
+verbose 7.730137709 Request "https://registry.npmjs.org/pvtsutils" finished with status code 200.
+verbose 7.730287375 Performing "GET" request to "https://registry.npmjs.org/@jsonjoy.com%2ffs-print".
+verbose 7.771451959 Request "https://registry.npmjs.org/@jsonjoy.com%2ffs-core" finished with status code 200.
+verbose 7.771585042 Performing "GET" request to "https://registry.npmjs.org/@jsonjoy.com%2ffs-snapshot".
+verbose 7.794621084 Request "https://registry.npmjs.org/@types%2fconnect" finished with status code 200.
+verbose 7.794728084 Performing "GET" request to "https://registry.npmjs.org/@jsonjoy.com%2fjson-pack".
+verbose 7.955914084 Request "https://registry.npmjs.org/@jsonjoy.com%2ffs-fsa" finished with status code 200.
+verbose 7.956297042 Performing "GET" request to "https://registry.npmjs.org/@jsonjoy.com%2futil".
+verbose 8.121733459 Request "https://registry.npmjs.org/@jsonjoy.com%2ffs-node-to-fsa" finished with status code 200.
+verbose 8.121983 Performing "GET" request to "https://registry.npmjs.org/glob-to-regex.js".
+verbose 8.1358835 Request "https://registry.npmjs.org/@jsonjoy.com%2ffs-node-builtins" finished with status code 200.
+verbose 8.136103542 Performing "GET" request to "https://registry.npmjs.org/thingies".
+verbose 8.202982 Request "https://registry.npmjs.org/@jsonjoy.com%2futil" finished with status code 200.
+verbose 8.203124584 Performing "GET" request to "https://registry.npmjs.org/tree-dump".
+verbose 8.246314667 Request "https://registry.npmjs.org/@jsonjoy.com%2ffs-snapshot" finished with status code 200.
+verbose 8.246502 Performing "GET" request to "https://registry.npmjs.org/eventemitter3".
+verbose 8.313518667 Request "https://registry.npmjs.org/@jsonjoy.com%2ffs-node-utils" finished with status code 200.
+verbose 8.313730042 Performing "GET" request to "https://registry.npmjs.org/requires-port".
+verbose 8.33041575 Request "https://registry.npmjs.org/@jsonjoy.com%2ffs-node" finished with status code 200.
+verbose 8.330620584 Performing "GET" request to "https://registry.npmjs.org/tsyringe".
+verbose 8.381590084 Request "https://registry.npmjs.org/@jsonjoy.com%2ffs-print" finished with status code 200.
+verbose 8.3818465 Performing "GET" request to "https://registry.npmjs.org/reflect-metadata".
+verbose 8.38535425 Request "https://registry.npmjs.org/requires-port" finished with status code 200.
+verbose 8.385545042 Performing "GET" request to "https://registry.npmjs.org/@peculiar%2fasn1-cms".
+verbose 8.400704417 Request "https://registry.npmjs.org/glob-to-regex.js" finished with status code 200.
+verbose 8.400873334 Performing "GET" request to "https://registry.npmjs.org/@peculiar%2fasn1-csr".
+verbose 8.414507542 Request "https://registry.npmjs.org/thingies" finished with status code 200.
+verbose 8.414698584 Performing "GET" request to "https://registry.npmjs.org/@peculiar%2fasn1-ecc".
+verbose 8.485999792 Request "https://registry.npmjs.org/tree-dump" finished with status code 200.
+verbose 8.48628125 Performing "GET" request to "https://registry.npmjs.org/@peculiar%2fasn1-rsa".
+verbose 8.529246959 Request "https://registry.npmjs.org/eventemitter3" finished with status code 200.
+verbose 8.529450334 Performing "GET" request to "https://registry.npmjs.org/@peculiar%2fasn1-x509".
+verbose 8.587914292 Request "https://registry.npmjs.org/@jsonjoy.com%2fjson-pack" finished with status code 200.
+verbose 8.588128709 Performing "GET" request to "https://registry.npmjs.org/@peculiar%2fasn1-pkcs9".
+verbose 8.597765125 Request "https://registry.npmjs.org/tsyringe" finished with status code 200.
+verbose 8.597900042 Performing "GET" request to "https://registry.npmjs.org/@peculiar%2fasn1-schema".
+verbose 8.669888625 Request "https://registry.npmjs.org/reflect-metadata" finished with status code 200.
+verbose 8.67002175 Performing "GET" request to "https://registry.npmjs.org/thunky".
+verbose 8.796253292 Request "https://registry.npmjs.org/@peculiar%2fasn1-csr" finished with status code 200.
+verbose 8.796498875 Performing "GET" request to "https://registry.npmjs.org/dns-packet".
+verbose 8.964516625 Request "https://registry.npmjs.org/thunky" finished with status code 200.
+verbose 8.964754667 Performing "GET" request to "https://registry.npmjs.org/run-applescript".
+verbose 9.052676625 Request "https://registry.npmjs.org/@peculiar%2fasn1-cms" finished with status code 200.
+verbose 9.052881084 Performing "GET" request to "https://registry.npmjs.org/to-regex-range".
+verbose 9.065561209 Request "https://registry.npmjs.org/dns-packet" finished with status code 200.
+verbose 9.065731875 Performing "GET" request to "https://registry.npmjs.org/string_decoder".
+verbose 9.113939375 Request "https://registry.npmjs.org/string_decoder" finished with status code 200.
+verbose 9.114083459 Performing "GET" request to "https://registry.npmjs.org/util-deprecate".
+verbose 9.166221625 Request "https://registry.npmjs.org/util-deprecate" finished with status code 200.
+verbose 9.166381125 Performing "GET" request to "https://registry.npmjs.org/safer-buffer".
+verbose 9.168492709 Request "https://registry.npmjs.org/@peculiar%2fasn1-rsa" finished with status code 200.
+verbose 9.168584709 Performing "GET" request to "https://registry.npmjs.org/isarray".
+verbose 9.183954042 Request "https://registry.npmjs.org/@peculiar%2fasn1-ecc" finished with status code 200.
+verbose 9.184111709 Performing "GET" request to "https://registry.npmjs.org/core-util-is".
+verbose 9.226850917 Request "https://registry.npmjs.org/isarray" finished with status code 200.
+verbose 9.22706275 Performing "GET" request to "https://registry.npmjs.org/process-nextick-args".
+verbose 9.245490084 Request "https://registry.npmjs.org/core-util-is" finished with status code 200.
+verbose 9.245618625 Performing "GET" request to "https://registry.npmjs.org/minimalistic-assert".
+verbose 9.25468325 Request "https://registry.npmjs.org/run-applescript" finished with status code 200.
+verbose 9.254806167 Performing "GET" request to "https://registry.npmjs.org/@jsonjoy.com%2fbuffers".
+verbose 9.257683709 Request "https://registry.npmjs.org/@peculiar%2fasn1-schema" finished with status code 200.
+verbose 9.257786875 Performing "GET" request to "https://registry.npmjs.org/@jsonjoy.com%2fcodegen".
+verbose 9.27743975 Request "https://registry.npmjs.org/safer-buffer" finished with status code 200.
+verbose 9.27774125 Performing "GET" request to "https://registry.npmjs.org/hyperdyperid".
+verbose 9.283242834 Request "https://registry.npmjs.org/process-nextick-args" finished with status code 200.
+verbose 9.283425 Performing "GET" request to "https://registry.npmjs.org/@jsonjoy.com%2fbase64".
+verbose 9.302519375 Request "https://registry.npmjs.org/@peculiar%2fasn1-x509" finished with status code 200.
+verbose 9.302740667 Performing "GET" request to "https://registry.npmjs.org/@jsonjoy.com%2fjson-pointer".
+verbose 9.305544167 Request "https://registry.npmjs.org/minimalistic-assert" finished with status code 200.
+verbose 9.305685125 Performing "GET" request to "https://registry.npmjs.org/@peculiar%2fasn1-x509-attr".
+verbose 9.337739792 Request "https://registry.npmjs.org/to-regex-range" finished with status code 200.
+verbose 9.337991292 Performing "GET" request to "https://registry.npmjs.org/@leichtgewicht%2fip-codec".
+verbose 9.339039 Request "https://registry.npmjs.org/@jsonjoy.com%2fbuffers" finished with status code 200.
+verbose 9.3391665 Performing "GET" request to "https://registry.npmjs.org/@peculiar%2futils".
+verbose 9.425987459 Request "https://registry.npmjs.org/@peculiar%2fasn1-pkcs9" finished with status code 200.
+verbose 9.426210667 Performing "GET" request to "https://registry.npmjs.org/is-number".
+verbose 9.474188625 Request "https://registry.npmjs.org/@jsonjoy.com%2fcodegen" finished with status code 200.
+verbose 9.47437125 Performing "GET" request to "https://registry.npmjs.org/@peculiar%2fasn1-pfx".
+verbose 9.506409209 Request "https://registry.npmjs.org/is-number" finished with status code 200.
+verbose 9.506599542 Performing "GET" request to "https://registry.npmjs.org/@peculiar%2fasn1-pkcs8".
+verbose 9.514374625 Request "https://registry.npmjs.org/@jsonjoy.com%2fjson-pointer" finished with status code 200.
+verbose 9.624006167 Request "https://registry.npmjs.org/hyperdyperid" finished with status code 200.
+verbose 9.747276209 Request "https://registry.npmjs.org/@jsonjoy.com%2fbase64" finished with status code 200.
+verbose 10.001409875 Request "https://registry.npmjs.org/@peculiar%2fasn1-x509-attr" finished with status code 200.
+verbose 10.097585417 Request "https://registry.npmjs.org/@peculiar%2futils" finished with status code 200.
+verbose 10.118921125 Request "https://registry.npmjs.org/@leichtgewicht%2fip-codec" finished with status code 200.
+verbose 10.166811625 Request "https://registry.npmjs.org/@peculiar%2fasn1-pfx" finished with status code 200.
+verbose 10.2901005 Request "https://registry.npmjs.org/@peculiar%2fasn1-pkcs8" finished with status code 200.
+verbose 10.292457667 Performing "GET" request to "https://registry.npmjs.org/resolve-url-loader".
+verbose 10.374383584 Request "https://registry.npmjs.org/resolve-url-loader" finished with status code 200.
+verbose 10.374998625 Performing "GET" request to "https://registry.npmjs.org/adjust-sourcemap-loader".
+verbose 10.37515075 Performing "GET" request to "https://registry.npmjs.org/convert-source-map".
+verbose 10.375267 Performing "GET" request to "https://registry.npmjs.org/loader-utils".
+verbose 10.433712792 Request "https://registry.npmjs.org/convert-source-map" finished with status code 200.
+verbose 10.437602209 Request "https://registry.npmjs.org/loader-utils" finished with status code 200.
+verbose 10.438073917 Performing "GET" request to "https://registry.npmjs.org/json5".
+verbose 10.438233667 Performing "GET" request to "https://registry.npmjs.org/big.js".
+verbose 10.438389875 Performing "GET" request to "https://registry.npmjs.org/emojis-list".
+verbose 10.478241875 Request "https://registry.npmjs.org/big.js" finished with status code 200.
+verbose 10.482604792 Request "https://registry.npmjs.org/emojis-list" finished with status code 200.
+verbose 10.4830275 Request "https://registry.npmjs.org/json5" finished with status code 200.
+verbose 10.659589334 Request "https://registry.npmjs.org/adjust-sourcemap-loader" finished with status code 200.
+verbose 10.660207667 Performing "GET" request to "https://registry.npmjs.org/regex-parser".
+verbose 10.935410292 Request "https://registry.npmjs.org/regex-parser" finished with status code 200.
+verbose 10.935774709 Performing "GET" request to "https://registry.npmjs.org/postcss".
+verbose 11.003908459 Request "https://registry.npmjs.org/postcss" finished with status code 200.
+verbose 11.004464917 Performing "GET" request to "https://registry.npmjs.org/nanoid".
+verbose 11.004609125 Performing "GET" request to "https://registry.npmjs.org/source-map-js".
+verbose 11.049094959 Request "https://registry.npmjs.org/source-map-js" finished with status code 200.
+verbose 11.070379167 Request "https://registry.npmjs.org/nanoid" finished with status code 200.
+verbose 11.074387125 Performing "GET" request to "https://registry.npmjs.org/form-data".
+verbose 11.125106834 Request "https://registry.npmjs.org/form-data" finished with status code 200.
+verbose 11.1264335 Performing "GET" request to "https://registry.npmjs.org/asynckit".
+verbose 11.126622584 Performing "GET" request to "https://registry.npmjs.org/combined-stream".
+verbose 11.126725959 Performing "GET" request to "https://registry.npmjs.org/es-set-tostringtag".
+verbose 11.175020084 Request "https://registry.npmjs.org/combined-stream" finished with status code 200.
+verbose 11.175571875 Performing "GET" request to "https://registry.npmjs.org/delayed-stream".
+verbose 11.1757385 Request "https://registry.npmjs.org/es-set-tostringtag" finished with status code 200.
+verbose 11.176152584 Performing "GET" request to "https://registry.npmjs.org/has-tostringtag".
+verbose 11.177707 Request "https://registry.npmjs.org/asynckit" finished with status code 200.
+verbose 11.220311375 Request "https://registry.npmjs.org/delayed-stream" finished with status code 200.
+verbose 11.221660542 Request "https://registry.npmjs.org/has-tostringtag" finished with status code 200.
+verbose 11.222661042 Performing "GET" request to "https://registry.npmjs.org/svgo".
+verbose 11.27232825 Request "https://registry.npmjs.org/svgo" finished with status code 200.
+warning svgo@2.8.1: included some *.test.js files by mistake, the test files were omitted in v2.8.2
+verbose 11.273006917 Performing "GET" request to "https://registry.npmjs.org/sax".
+verbose 11.27311075 Performing "GET" request to "https://registry.npmjs.org/csso".
+verbose 11.273211959 Performing "GET" request to "https://registry.npmjs.org/stable".
+verbose 11.273289167 Performing "GET" request to "https://registry.npmjs.org/css-tree".
+verbose 11.273360667 Performing "GET" request to "https://registry.npmjs.org/commander".
+verbose 11.273436542 Performing "GET" request to "https://registry.npmjs.org/css-select".
+verbose 11.318455084 Request "https://registry.npmjs.org/css-tree" finished with status code 200.
+verbose 11.319022542 Performing "GET" request to "https://registry.npmjs.org/mdn-data".
+verbose 11.320652042 Request "https://registry.npmjs.org/css-select" finished with status code 200.
+verbose 11.321946959 Performing "GET" request to "https://registry.npmjs.org/css-what".
+verbose 11.322141792 Performing "GET" request to "https://registry.npmjs.org/domutils".
+verbose 11.322324167 Performing "GET" request to "https://registry.npmjs.org/domhandler".
+verbose 11.323775834 Request "https://registry.npmjs.org/sax" finished with status code 200.
+verbose 11.325599459 Request "https://registry.npmjs.org/commander" finished with status code 200.
+verbose 11.3627095 Request "https://registry.npmjs.org/css-what" finished with status code 200.
+verbose 11.371510292 Request "https://registry.npmjs.org/domhandler" finished with status code 200.
+verbose 11.37196275 Performing "GET" request to "https://registry.npmjs.org/domelementtype".
+verbose 11.372532375 Request "https://registry.npmjs.org/domutils" finished with status code 200.
+verbose 11.373057042 Performing "GET" request to "https://registry.npmjs.org/dom-serializer".
+verbose 11.412065334 Request "https://registry.npmjs.org/dom-serializer" finished with status code 200.
+verbose 11.412519709 Performing "GET" request to "https://registry.npmjs.org/entities".
+verbose 11.415833125 Request "https://registry.npmjs.org/domelementtype" finished with status code 200.
+verbose 11.458534917 Request "https://registry.npmjs.org/entities" finished with status code 200.
+verbose 11.540803167 Request "https://registry.npmjs.org/stable" finished with status code 200.
+warning svgo > stable@0.1.8: Modern JS already guarantees Array#sort() is a stable sort, so this library is deprecated. See the compatibility table on MDN: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort#browser_compatibility
+verbose 11.559615917 Request "https://registry.npmjs.org/csso" finished with status code 200.
+verbose 11.597194375 Request "https://registry.npmjs.org/mdn-data" finished with status code 200.
+verbose 11.597723084 Performing "GET" request to "https://registry.npmjs.org/ws".
+verbose 11.649048084 Request "https://registry.npmjs.org/ws" finished with status code 200.
+verbose 11.649677417 Performing "GET" request to "https://registry.npmjs.org/yaml".
+verbose 11.727246625 Request "https://registry.npmjs.org/yaml" finished with status code 200.
+verbose 11.728891625 Performing "GET" request to "https://registry.npmjs.org/js-yaml".
+verbose 11.839497292 Request "https://registry.npmjs.org/js-yaml" finished with status code 200.
+verbose 11.840115875 Performing "GET" request to "https://registry.npmjs.org/argparse".
+verbose 11.886289542 Request "https://registry.npmjs.org/argparse" finished with status code 200.
+verbose 11.887159125 Performing "GET" request to "https://registry.npmjs.org/sprintf-js".
+verbose 11.9255545 Request "https://registry.npmjs.org/sprintf-js" finished with status code 200.
+verbose 11.926170125 Performing "GET" request to "https://registry.npmjs.org/minimatch".
+verbose 11.979693875 Request "https://registry.npmjs.org/minimatch" finished with status code 200.
+verbose 11.98017825 Performing "GET" request to "https://registry.npmjs.org/brace-expansion".
+verbose 12.027467834 Request "https://registry.npmjs.org/brace-expansion" finished with status code 200.
+verbose 12.027932459 Performing "GET" request to "https://registry.npmjs.org/balanced-match".
+verbose 12.069588709 Request "https://registry.npmjs.org/balanced-match" finished with status code 200.
+verbose 12.070094459 Performing "GET" request to "https://registry.npmjs.org/picomatch".
+verbose 12.131949125 Request "https://registry.npmjs.org/picomatch" finished with status code 200.
+verbose 12.132971042 Performing "GET" request to "https://registry.npmjs.org/@hookform%2fresolvers".
+verbose 12.456838209 Request "https://registry.npmjs.org/@hookform%2fresolvers" finished with status code 200.
+verbose 12.457435917 Performing "GET" request to "https://registry.npmjs.org/@standard-schema%2futils".
+verbose 13.26047525 Request "https://registry.npmjs.org/@standard-schema%2futils" finished with status code 200.
+verbose 13.261208334 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-accordion".
+verbose 13.336035209 Request "https://registry.npmjs.org/@radix-ui%2freact-accordion" finished with status code 200.
+verbose 13.337418042 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-id".
+verbose 13.337556459 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2fprimitive".
+verbose 13.337667 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-context".
+verbose 13.337765084 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-direction".
+verbose 13.337861667 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-primitive".
+verbose 13.337963334 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-collection".
+verbose 13.338065625 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-collapsible".
+verbose 13.338161542 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-compose-refs".
+verbose 13.421341875 Request "https://registry.npmjs.org/@radix-ui%2fprimitive" finished with status code 200.
+verbose 13.421524459 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-use-controllable-state".
+verbose 13.449785834 Request "https://registry.npmjs.org/@radix-ui%2freact-context" finished with status code 200.
+verbose 13.453471667 Request "https://registry.npmjs.org/@radix-ui%2freact-collection" finished with status code 200.
+verbose 13.454222584 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-slot".
+verbose 13.459686084 Request "https://registry.npmjs.org/@radix-ui%2freact-collapsible" finished with status code 200.
+verbose 13.464225959 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-presence".
+verbose 13.464967834 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-use-layout-effect".
+verbose 13.503668459 Request "https://registry.npmjs.org/@radix-ui%2freact-primitive" finished with status code 200.
+verbose 13.564354167 Request "https://registry.npmjs.org/@radix-ui%2freact-slot" finished with status code 200.
+verbose 13.566262625 Request "https://registry.npmjs.org/@radix-ui%2freact-presence" finished with status code 200.
+verbose 13.56711325 Request "https://registry.npmjs.org/@radix-ui%2freact-use-layout-effect" finished with status code 200.
+verbose 13.567893459 Request "https://registry.npmjs.org/@radix-ui%2freact-use-controllable-state" finished with status code 200.
+verbose 13.568270875 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-use-effect-event".
+verbose 13.636630375 Request "https://registry.npmjs.org/@radix-ui%2freact-use-effect-event" finished with status code 200.
+verbose 13.638231375 Request "https://registry.npmjs.org/@radix-ui%2freact-compose-refs" finished with status code 200.
+verbose 13.652131292 Request "https://registry.npmjs.org/@radix-ui%2freact-id" finished with status code 200.
+verbose 13.768294709 Request "https://registry.npmjs.org/@radix-ui%2freact-direction" finished with status code 200.
+verbose 13.768784542 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-alert-dialog".
+verbose 14.288004084 Request "https://registry.npmjs.org/@radix-ui%2freact-alert-dialog" finished with status code 200.
+verbose 14.288911459 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-dialog".
+verbose 14.386544917 Request "https://registry.npmjs.org/@radix-ui%2freact-dialog" finished with status code 200.
+verbose 14.388058167 Performing "GET" request to "https://registry.npmjs.org/aria-hidden".
+verbose 14.388819709 Performing "GET" request to "https://registry.npmjs.org/react-remove-scroll".
+verbose 14.389174959 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-portal".
+verbose 14.3895045 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-focus-scope".
+verbose 14.3896825 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-focus-guards".
+verbose 14.389801 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-dismissable-layer".
+verbose 14.437047792 Request "https://registry.npmjs.org/react-remove-scroll" finished with status code 200.
+verbose 14.437778417 Performing "GET" request to "https://registry.npmjs.org/react-remove-scroll-bar".
+verbose 14.437977459 Performing "GET" request to "https://registry.npmjs.org/react-style-singleton".
+verbose 14.438207167 Performing "GET" request to "https://registry.npmjs.org/use-callback-ref".
+verbose 14.477012292 Request "https://registry.npmjs.org/react-style-singleton" finished with status code 200.
+verbose 14.477273167 Performing "GET" request to "https://registry.npmjs.org/use-sidecar".
+verbose 14.483171334 Request "https://registry.npmjs.org/@radix-ui%2freact-portal" finished with status code 200.
+verbose 14.483444792 Performing "GET" request to "https://registry.npmjs.org/get-nonce".
+verbose 14.487824792 Request "https://registry.npmjs.org/react-remove-scroll-bar" finished with status code 200.
+verbose 14.491292542 Request "https://registry.npmjs.org/@radix-ui%2freact-dismissable-layer" finished with status code 200.
+verbose 14.492417834 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-use-callback-ref".
+verbose 14.492585042 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-use-escape-keydown".
+verbose 14.537095417 Request "https://registry.npmjs.org/get-nonce" finished with status code 200.
+verbose 14.550994875 Request "https://registry.npmjs.org/@radix-ui%2freact-use-callback-ref" finished with status code 200.
+verbose 14.658618834 Request "https://registry.npmjs.org/aria-hidden" finished with status code 200.
+verbose 14.707881917 Request "https://registry.npmjs.org/use-callback-ref" finished with status code 200.
+verbose 14.708757875 Request "https://registry.npmjs.org/@radix-ui%2freact-focus-guards" finished with status code 200.
+verbose 14.750304167 Request "https://registry.npmjs.org/use-sidecar" finished with status code 200.
+verbose 14.750847209 Performing "GET" request to "https://registry.npmjs.org/detect-node-es".
+verbose 14.827451167 Request "https://registry.npmjs.org/detect-node-es" finished with status code 200.
+verbose 14.965814084 Request "https://registry.npmjs.org/@radix-ui%2freact-focus-scope" finished with status code 200.
+verbose 14.997810875 Request "https://registry.npmjs.org/@radix-ui%2freact-use-escape-keydown" finished with status code 200.
+verbose 14.998696292 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-aspect-ratio".
+verbose 15.583112625 Request "https://registry.npmjs.org/@radix-ui%2freact-aspect-ratio" finished with status code 200.
+verbose 15.584076084 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-avatar".
+verbose 15.654087334 Request "https://registry.npmjs.org/@radix-ui%2freact-avatar" finished with status code 200.
+verbose 15.654962667 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-use-is-hydrated".
+verbose 15.92593525 Request "https://registry.npmjs.org/@radix-ui%2freact-use-is-hydrated" finished with status code 200.
+verbose 15.927269292 Performing "GET" request to "https://registry.npmjs.org/use-sync-external-store".
+verbose 16.074004875 Request "https://registry.npmjs.org/use-sync-external-store" finished with status code 200.
+verbose 16.074559459 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-checkbox".
+verbose 16.152444709 Request "https://registry.npmjs.org/@radix-ui%2freact-checkbox" finished with status code 200.
+verbose 16.15339 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-use-size".
+verbose 16.153621292 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-use-previous".
+verbose 16.22636975 Request "https://registry.npmjs.org/@radix-ui%2freact-use-previous" finished with status code 200.
+verbose 16.529195334 Request "https://registry.npmjs.org/@radix-ui%2freact-use-size" finished with status code 200.
+verbose 16.530304292 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-context-menu".
+verbose 16.848397959 Request "https://registry.npmjs.org/@radix-ui%2freact-context-menu" finished with status code 200.
+verbose 16.849694042 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-menu".
+verbose 16.93784675 Request "https://registry.npmjs.org/@radix-ui%2freact-menu" finished with status code 200.
+verbose 16.939653209 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-popper".
+verbose 16.940190125 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-roving-focus".
+verbose 17.017900792 Request "https://registry.npmjs.org/@radix-ui%2freact-popper" finished with status code 200.
+verbose 17.018657542 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2frect".
+verbose 17.018791167 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-arrow".
+verbose 17.018883042 Performing "GET" request to "https://registry.npmjs.org/@floating-ui%2freact-dom".
+verbose 17.019000959 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-use-rect".
+verbose 17.032855 Request "https://registry.npmjs.org/@radix-ui%2freact-roving-focus" finished with status code 200.
+verbose 17.078703917 Request "https://registry.npmjs.org/@radix-ui%2frect" finished with status code 200.
+verbose 17.0957935 Request "https://registry.npmjs.org/@radix-ui%2freact-arrow" finished with status code 200.
+verbose 17.30384575 Request "https://registry.npmjs.org/@floating-ui%2freact-dom" finished with status code 200.
+verbose 17.304646 Performing "GET" request to "https://registry.npmjs.org/@floating-ui%2fdom".
+verbose 17.317471292 Request "https://registry.npmjs.org/@radix-ui%2freact-use-rect" finished with status code 200.
+verbose 17.373488709 Request "https://registry.npmjs.org/@floating-ui%2fdom" finished with status code 200.
+verbose 17.374080334 Performing "GET" request to "https://registry.npmjs.org/@floating-ui%2fcore".
+verbose 17.374271542 Performing "GET" request to "https://registry.npmjs.org/@floating-ui%2futils".
+verbose 17.437877667 Request "https://registry.npmjs.org/@floating-ui%2fcore" finished with status code 200.
+verbose 17.886945709 Request "https://registry.npmjs.org/@floating-ui%2futils" finished with status code 200.
+verbose 17.8876645 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-dropdown-menu".
+verbose 18.423073834 Request "https://registry.npmjs.org/@radix-ui%2freact-dropdown-menu" finished with status code 200.
+verbose 18.424927375 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-hover-card".
+verbose 18.976886875 Request "https://registry.npmjs.org/@radix-ui%2freact-hover-card" finished with status code 200.
+verbose 18.98103675 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-label".
+verbose 19.523602334 Request "https://registry.npmjs.org/@radix-ui%2freact-label" finished with status code 200.
+verbose 19.525876542 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-menubar".
+verbose 20.070611709 Request "https://registry.npmjs.org/@radix-ui%2freact-menubar" finished with status code 200.
+verbose 20.083230292 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-navigation-menu".
+verbose 20.608225792 Request "https://registry.npmjs.org/@radix-ui%2freact-navigation-menu" finished with status code 200.
+verbose 20.609720917 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-visually-hidden".
+verbose 20.920803792 Request "https://registry.npmjs.org/@radix-ui%2freact-visually-hidden" finished with status code 200.
+verbose 20.923065834 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-popover".
+verbose 21.65947625 Request "https://registry.npmjs.org/@radix-ui%2freact-popover" finished with status code 200.
+verbose 21.663961375 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-progress".
+verbose 22.201653917 Request "https://registry.npmjs.org/@radix-ui%2freact-progress" finished with status code 200.
+verbose 22.204865917 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-radio-group".
+verbose 22.741737667 Request "https://registry.npmjs.org/@radix-ui%2freact-radio-group" finished with status code 200.
+verbose 22.744892459 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-scroll-area".
+verbose 23.274932459 Request "https://registry.npmjs.org/@radix-ui%2freact-scroll-area" finished with status code 200.
+verbose 23.276252209 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2fnumber".
+verbose 23.7504815 Request "https://registry.npmjs.org/@radix-ui%2fnumber" finished with status code 200.
+verbose 23.751166625 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-select".
+verbose 24.065232334 Request "https://registry.npmjs.org/@radix-ui%2freact-select" finished with status code 200.
+verbose 24.068923375 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-separator".
+verbose 24.386118084 Request "https://registry.npmjs.org/@radix-ui%2freact-separator" finished with status code 200.
+verbose 24.388135667 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-slider".
+verbose 24.932676834 Request "https://registry.npmjs.org/@radix-ui%2freact-slider" finished with status code 200.
+verbose 24.936914875 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-switch".
+verbose 25.279748209 Request "https://registry.npmjs.org/@radix-ui%2freact-switch" finished with status code 200.
+verbose 25.284792584 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-tabs".
+verbose 25.8180105 Request "https://registry.npmjs.org/@radix-ui%2freact-tabs" finished with status code 200.
+verbose 25.823605042 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-toast".
+verbose 26.362517042 Request "https://registry.npmjs.org/@radix-ui%2freact-toast" finished with status code 200.
+verbose 26.366804625 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-toggle".
+verbose 26.558071084 Request "https://registry.npmjs.org/@radix-ui%2freact-toggle" finished with status code 200.
+verbose 26.561044042 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-toggle-group".
+verbose 26.896415125 Request "https://registry.npmjs.org/@radix-ui%2freact-toggle-group" finished with status code 200.
+verbose 26.898565584 Performing "GET" request to "https://registry.npmjs.org/@radix-ui%2freact-tooltip".
+verbose 27.442274209 Request "https://registry.npmjs.org/@radix-ui%2freact-tooltip" finished with status code 200.
+verbose 27.4455135 Performing "GET" request to "https://registry.npmjs.org/@tanstack%2freact-query".
+verbose 27.89730075 Request "https://registry.npmjs.org/@tanstack%2freact-query" finished with status code 200.
+verbose 27.897957834 Performing "GET" request to "https://registry.npmjs.org/@tanstack%2fquery-core".
+verbose 27.984169834 Request "https://registry.npmjs.org/@tanstack%2fquery-core" finished with status code 200.
+verbose 27.984947167 Performing "GET" request to "https://registry.npmjs.org/axios".
+verbose 28.068861292 Request "https://registry.npmjs.org/axios" finished with status code 200.
+warning Resolution field "form-data@4.0.4" is incompatible with requested version "form-data@^4.0.5"
+verbose 28.070059875 Performing "GET" request to "https://registry.npmjs.org/proxy-from-env".
+verbose 28.158409625 Request "https://registry.npmjs.org/proxy-from-env" finished with status code 200.
+verbose 28.159675875 Performing "GET" request to "https://registry.npmjs.org/class-variance-authority".
+verbose 28.435957709 Request "https://registry.npmjs.org/class-variance-authority" finished with status code 200.
+verbose 28.436479 Performing "GET" request to "https://registry.npmjs.org/clsx".
+verbose 28.479942834 Request "https://registry.npmjs.org/clsx" finished with status code 200.
+verbose 28.480481542 Performing "GET" request to "https://registry.npmjs.org/cmdk".
+verbose 28.525538334 Request "https://registry.npmjs.org/cmdk" finished with status code 200.
+verbose 28.534575125 Performing "GET" request to "https://registry.npmjs.org/cra-template".
+verbose 28.799916542 Request "https://registry.npmjs.org/cra-template" finished with status code 200.
+verbose 28.800372875 Performing "GET" request to "https://registry.npmjs.org/date-fns".
+verbose 28.857358417 Request "https://registry.npmjs.org/date-fns" finished with status code 200.
+verbose 28.8578455 Performing "GET" request to "https://registry.npmjs.org/dayjs".
+verbose 28.911141167 Request "https://registry.npmjs.org/dayjs" finished with status code 200.
+verbose 28.911559375 Performing "GET" request to "https://registry.npmjs.org/embla-carousel-react".
+verbose 29.192132125 Request "https://registry.npmjs.org/embla-carousel-react" finished with status code 200.
+verbose 29.192921459 Performing "GET" request to "https://registry.npmjs.org/embla-carousel".
+verbose 29.193151875 Performing "GET" request to "https://registry.npmjs.org/embla-carousel-reactive-utils".
+verbose 29.457982167 Request "https://registry.npmjs.org/embla-carousel-reactive-utils" finished with status code 200.
+verbose 29.488456875 Request "https://registry.npmjs.org/embla-carousel" finished with status code 200.
+verbose 29.488933334 Performing "GET" request to "https://registry.npmjs.org/framer-motion".
+verbose 29.8824735 Request "https://registry.npmjs.org/framer-motion" finished with status code 200.
+verbose 29.884505959 Performing "GET" request to "https://registry.npmjs.org/motion-dom".
+verbose 29.884605209 Performing "GET" request to "https://registry.npmjs.org/motion-utils".
+verbose 30.153934167 Request "https://registry.npmjs.org/motion-dom" finished with status code 200.
+verbose 30.163695542 Request "https://registry.npmjs.org/motion-utils" finished with status code 200.
+verbose 30.164290875 Performing "GET" request to "https://registry.npmjs.org/input-otp".
+verbose 30.204943292 Request "https://registry.npmjs.org/input-otp" finished with status code 200.
+verbose 30.205296084 Performing "GET" request to "https://registry.npmjs.org/lodash".
+verbose 30.250704292 Request "https://registry.npmjs.org/lodash" finished with status code 200.
+verbose 30.251119042 Performing "GET" request to "https://registry.npmjs.org/lucide-react".
+verbose 30.363848417 Request "https://registry.npmjs.org/lucide-react" finished with status code 200.
+verbose 30.36467125 Performing "GET" request to "https://registry.npmjs.org/next-themes".
+verbose 30.411535917 Request "https://registry.npmjs.org/next-themes" finished with status code 200.
+verbose 30.411828084 Performing "GET" request to "https://registry.npmjs.org/react".
+verbose 30.606094167 Request "https://registry.npmjs.org/react" finished with status code 200.
+verbose 30.611720834 Performing "GET" request to "https://registry.npmjs.org/react-day-picker".
+verbose 30.901411084 Request "https://registry.npmjs.org/react-day-picker" finished with status code 200.
+verbose 30.902530417 Performing "GET" request to "https://registry.npmjs.org/react-dom".
+verbose 31.081990667 Error: 4022D4F801000000:error:1C800066:Provider routines:ossl_gcm_stream_update:cipher operation failed:../deps/openssl/openssl/providers/implementations/ciphers/ciphercommon_gcm.c:323:
+
+error Error: 4022D4F801000000:error:1C800066:Provider routines:ossl_gcm_stream_update:cipher operation failed:../deps/openssl/openssl/providers/implementations/ciphers/ciphercommon_gcm.c:323:
+
+info Visit https://yarnpkg.com/en/docs/cli/install for documentation about this command.
